@@ -29,6 +29,9 @@ button:disabled{background:#ecc3d3;cursor:default}
 .hist h2{font-size:15px;margin:0 0 6px}
 .hist div{font-size:13px;padding:8px 10px;border-bottom:1px solid #f3dbe5;display:flex;gap:8px;align-items:center}
 .hist div span{flex:1}
+.ver{text-align:center;font-size:12px;color:#b9a9b4;margin:28px 0 0}
+.upd{position:fixed;left:12px;right:12px;bottom:12px;max-width:536px;margin:0 auto;background:#4a3f47;color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;display:none;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.upd button{width:auto;margin:0;padding:8px 14px;font-size:14px;background:#d9668f}
 .hist a{color:#3f9c86;font-weight:bold;white-space:nowrap}
 </style></head><body><main>
 <h1>タダカヨちゃんの声メーカー</h1>
@@ -57,8 +60,10 @@ button:disabled{background:#ecc3d3;cursor:default}
 <li>読み方がおかしい言葉は、ひらがなかカタカナで書くと直ります（例：二十日 → ハツカ）</li>
 <li>ICT・MCS・FAX・PC・AI は、自動で正しく読みます</li>
 </ul></div>
+<p class="ver" id="ver"></p>
 </main>
-<script src="config.js"></script>
+<div class="upd" id="upd">新しい版があります<button type="button" id="updBtn">更新する</button></div>
+<script>document.write('<script src="config.js?t='+Date.now()+'"><\/script>')</script>
 <script>
 // 読み方を直す言葉（左を右の読みにして読ませる）。ここを直せば、GitHubの更新だけで反映されます
 var READINGS=[['ICT','アイシーティー'],['ＩＣＴ','アイシーティー'],['MCS','エムシーエス'],['ＭＣＳ','エムシーエス'],['FAX','ファックス'],['ＦＡＸ','ファックス'],['PC','ピーシー'],['ＰＣ','ピーシー'],['AI','エーアイ'],['ＡＩ','エーアイ']];
@@ -74,17 +79,35 @@ $('text').addEventListener('input',upd);upd();
 $('eye').onclick=function(){var p=$('pass'),show=p.type==='password';p.type=show?'text':'password';this.textContent=show?'かくす':'表示';};
 function show(cls,t){var m=$('msg');m.className='msg '+cls;m.textContent=t;}
 function stamp(){var d=new Date(),z=function(n){return('0'+n).slice(-2)};return d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'_'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds());}
+
+// ===== 自動更新 =====
+// GitHubに新しい版を置いたら version.json の数字を上げる。開いている画面は自動で新しい版になる
+var APP_VERSION='1.1.0', busy=false;
+$('ver').textContent='タダカヨちゃんの声メーカー v'+APP_VERSION;
+function reloadNew(){location.replace(location.pathname+'?v='+Date.now());}
+function checkUpdate(){
+  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.version||j.version===APP_VERSION)return;
+    // 何も打っていない・作っている途中でなければ、そのまま新しい版にする
+    if(!busy&&!$('text').value.trim()&&!made.length){reloadNew();return}
+    $('upd').style.display='flex';
+  }).catch(function(){});
+}
+$('updBtn').onclick=reloadNew;
+checkUpdate();
+setInterval(checkUpdate,10*60*1000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)checkUpdate()});
 $('go').onclick=function(){
   var text=$('text').value.trim(),pass=$('pass').value.normalize('NFKC').trim();
   if(!pass){show('err','合言葉を入れてください。');return}
   if(!text){show('err','セリフを入れてください。');return}
   if(text.length>MAX){show('err',MAX+'文字までにしてください。');return}
   localStorage.setItem('tadakayo_pass',pass);
-  $('go').disabled=true;show('wait','タダカヨちゃんが読んでいます…（10〜30秒くらい）');
+  busy=true;$('go').disabled=true;show('wait','タダカヨちゃんが読んでいます…（10〜30秒くらい）');
   if(!window.TADAKAYO_API){$('go').disabled=false;show('err','アプリの準備中です（管理者に連絡してください）。');return}
   fetch(window.TADAKAYO_API,{method:'POST',body:JSON.stringify({sentences:splitSentences(fixReadings(text)),passcode:pass})})
   .then(function(r){return r.json()}).then(function(r){
-    $('go').disabled=false;
+    busy=false;$('go').disabled=false;
     if(!r||!r.ok){show('err',(r&&r.error)||'うまくいきませんでした。');return}
     $('msg').className='msg';
     var bin=atob(r.audio),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
@@ -93,6 +116,6 @@ $('go').onclick=function(){
     made.unshift({t:text,url:url,name:name});
     $('histBox').style.display='block';
     $('hist').innerHTML='';made.slice(0,10).forEach(function(h){var d=document.createElement('div'),s=document.createElement('span'),a=document.createElement('a');s.textContent=h.t.length>40?h.t.slice(0,40)+'…':h.t;a.href=h.url;a.download=h.name;a.textContent='保存';d.appendChild(s);d.appendChild(a);$('hist').appendChild(d);});
-  }).catch(function(e){$('go').disabled=false;show('err','つながりませんでした。電波のよいところで、もう一度押してください。');});
+  }).catch(function(e){busy=false;$('go').disabled=false;show('err','つながりませんでした。電波のよいところで、もう一度押してください。');});
 };
 </script></body></html>
