@@ -57,7 +57,7 @@ details[open]>summary::after{content:"－"}
 </div></details>
 <h2>🎧 声のサンプル</h2>
 <div class="card"><div class="ttl">自己紹介</div><div class="txt">こんにちは、タダカヨちゃんです！…</div>
-<div class="play"><audio controls preload="none" src="samples/sample1.mp3"></audio><a class="dl" href="samples/sample1.mp3" download="タダカヨちゃん_自己紹介.mp3">⬇ 保存</a></div></div>
+<div class="play"><audio controls preload="none" src="samples/sample1.mp3?2"></audio><a class="dl" href="samples/sample1.mp3" download="タダカヨちゃん_自己紹介.mp3">⬇ 保存</a></div></div>
 <div class="card"><div class="ttl">ご案内</div><div class="txt">タダスクの申し込み方法を、ご案内します。…</div>
 <div class="play"><audio controls preload="none" src="samples/sample2.mp3"></audio><a class="dl" href="samples/sample2.mp3" download="タダカヨちゃん_ご案内.mp3">⬇ 保存</a></div></div>
 <div class="card"><div class="ttl">お知らせ</div><div class="txt">今日は、うれしいお知らせがあります。…</div>
@@ -66,7 +66,7 @@ details[open]>summary::after{content:"－"}
 <p class="note" style="margin:-4px 0 10px">押すと開きます</p>
 <details id="rule"><summary><b>🤝 使うときの約束</b><span>使ってよい場面・気をつけること</span></summary><div class="in">
 <p><b>使ってよい場面</b>：動画のナレーション、講座の案内、お知らせなど、タダカヨの活動</p>
-<ul><li>タダカヨの活動だけに使う</li><li>タダカヨちゃんらしい、明るくやさしい言葉にする</li><li>合言葉とURLは、メンバーの中だけで使う</li></ul>
+<ul><li>タダカヨの活動だけに使う</li><li>「です・ます」で、明るくていねいに話してもらう（くだけすぎた話し方にしない）</li><li>合言葉とURLは、メンバーの中だけで使う</li></ul>
 <p>何度直しても読み方がおかしい言葉は、広報担当に教えてください。</p>
 </div></details>
 <details id="skill"><summary><b>🤖 Claude・Codexで使う（ZIP）</b><span>「タダカヨちゃんの声で読んで」と頼むだけ</span></summary><div class="in">
@@ -116,7 +116,7 @@ document.querySelectorAll('a.dl').forEach(function(a){
 </script>
 <script>
 // 自動更新：声メーカーと同じ版の番号を見て、新しい版があれば読み直す
-var PAGE_VERSION='1.6.7';
+var PAGE_VERSION='1.6.8';
 function checkUpdate(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
   if(!j||!j.version||j.version===PAGE_VERSION)return;
   var k=j.version+'|'+PAGE_VERSION;if(sessionStorage.getItem('about_tried')===k&&Date.now()-sessionStorage.getItem('about_tried_at')<120000)return;

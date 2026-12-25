@@ -4,7 +4,7 @@ Python 3 の標準ライブラリだけで動く。"""
 from concurrent.futures import ThreadPoolExecutor
 import argparse, base64, json, re, sys, time, unicodedata, urllib.request, urllib.error
 
-SKILL_VERSION = "1.2.0"
+SKILL_VERSION = "1.2.1"
 SITE = "https://sns-voice.github.io/chara-voice/"
 API = "https://script.google.com/macros/s/AKfycbz_ETF4Js44X7-TV_bln2pQTNEugBGCjUtuvExPWF6TpO2eaH6mQ8AUihLTO-2P9U0XPQ/exec"
 MAX_CHARS, MAX_SENTENCES = 400, 30   # 裏側が1回に受け付ける量（長い原稿は自動で分けて頼む）

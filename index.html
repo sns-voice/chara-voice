@@ -107,14 +107,14 @@ button:disabled{background:#ecc3d3;box-shadow:none;cursor:default}
 <div class="passrow"><input id="pass" type="text" class="hide" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="管理者から聞いた合言葉"><button type="button" id="eye" class="eye">表示</button></div>
 
 <label for="text"><span class="no">3</span>セリフ</label>
-<textarea id="text" placeholder="例：こんにちは、タダカヨちゃんです！新しい講座が始まるよ。"></textarea>
+<textarea id="text" placeholder="例：こんにちは、タダカヨちゃんです！新しい講座が始まります。"></textarea>
 <div class="count" id="count">0 / 1000文字</div>
 
 <button id="go">声を作る</button>
 <div class="msg" id="msg"></div>
 
 <div class="result" id="result">
-  <p class="rt">できたよ！</p>
+  <p class="rt">できました！</p>
   <audio id="player" controls></audio>
   <a class="dl" id="dl" download>mp3をダウンロード</a>
 </div>
@@ -164,7 +164,7 @@ function stamp(){var d=new Date(),z=function(n){return('0'+n).slice(-2)};return 
 
 // ===== キャラクター =====
 // characters.json にキャラを足すと、ここに選ぶボタンが増える（ready:false は「準備中」）
-var CHARS=[{id:'tadakayo',name:'タダカヨちゃん',example:'例：こんにちは、タダカヨちゃんです！新しい講座が始まるよ。',ready:true}],cur=CHARS[0];
+var CHARS=[{id:'tadakayo',name:'タダカヨちゃん',example:'例：こんにちは、タダカヨちゃんです！新しい講座が始まります。',ready:true}],cur=CHARS[0];
 function pickChar(id){var c=CHARS.filter(function(x){return x.id===id&&x.ready})[0]||CHARS[0];cur=c;
   $('text').placeholder=c.example;localStorage.setItem('chara_voice_char',c.id);
   Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(b){b.classList.toggle('on',b.dataset.id===c.id)});}
@@ -175,7 +175,7 @@ fetch('characters.json?t='+Date.now(),{cache:'no-store'}).then(function(r){retur
 
 // ===== 自動更新 =====
 // GitHubに新しい版を置いたら version.json の数字を上げる。開いている画面は自動で新しい版になる
-var APP_VERSION='1.6.7', busy=false;
+var APP_VERSION='1.6.8', busy=false;
 $('ver').textContent='タダカヨ キャラ声メーカー v'+APP_VERSION;
 var newVer='';
 function reloadNew(){sessionStorage.setItem('chara_voice_tried',newVer+'|'+APP_VERSION);sessionStorage.setItem('chara_voice_tried_at',Date.now());location.replace(location.pathname+'?v='+Date.now());}
