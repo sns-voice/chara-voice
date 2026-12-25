@@ -66,4 +66,17 @@ th{background:#fdf0f5;white-space:nowrap;width:30%}
 </td></tr>
 </table>
 </main>
+<script>
+// 日本語のファイル名で保存する
+document.querySelectorAll('a.dl').forEach(function(a){
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    fetch(a.getAttribute('href')).then(function(r){return r.blob()}).then(function(b){
+      var u=URL.createObjectURL(b),t=document.createElement('a');
+      t.href=u;t.download=a.getAttribute('download');document.body.appendChild(t);t.click();t.remove();
+      setTimeout(function(){URL.revokeObjectURL(u)},10000);
+    }).catch(function(){location.href=a.getAttribute('href')});
+  });
+});
+</script>
 </body></html>
