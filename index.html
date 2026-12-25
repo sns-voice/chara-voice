@@ -136,9 +136,13 @@ button:disabled{background:#ecc3d3;box-shadow:none;cursor:default}
 // 読み方を直す言葉（左を右の読みにして読ませる）。ここを直せば、GitHubの更新だけで反映されます
 var READINGS=[['ICT','アイシーティー'],['ＩＣＴ','アイシーティー'],['MCS','エムシーエス'],['ＭＣＳ','エムシーエス'],['FAX','ファックス'],['ＦＡＸ','ファックス'],['PC','ピーシー'],['ＰＣ','ピーシー'],['AI','エーアイ'],['ＡＩ','エーアイ']];
 fetch('readings.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.readings&&j.readings.length)READINGS=j.readings}).catch(function(){});
-function fixReadings(t){READINGS.forEach(function(r){t=t.split(r[0]).join(r[1])});return t}
+// MAIL の中の AI、PCR の中の PC のように、別の英単語の一部になっているところは直さない
+var AZ=/[A-Za-zＡ-Ｚａ-ｚ]/;
+function fixReadings(t){READINGS.forEach(function(r){var k=r[0],o='',i=0,j;
+  while((j=t.indexOf(k,i))>=0){var inWord=AZ.test(k)&&(AZ.test(t.charAt(j-1))||AZ.test(t.charAt(j+k.length)));o+=t.slice(i,j)+(inWord?k:r[1]);i=j+k.length}
+  t=o+t.slice(i)});return t}
 // 「。」「！」「？」で1文ずつに分ける（長い文の途中で声が低くなるのを防ぐ）。短すぎる文は前につなげる
-function splitSentences(t){var parts=t.replace(/\r/g,'').split(/(?<=[。！？!?\n])/).map(function(s){return s.replace(/\n/g,'').trim()}).filter(String),out=[];
+function splitSentences(t){var parts=(t.replace(/\r/g,'').match(/[^。！？!?\n]*[。！？!?\n]|[^。！？!?\n]+$/g)||[]).map(function(s){return s.replace(/\n/g,'').trim()}).filter(String),out=[];
   parts.forEach(function(s){if(out.length&&s.replace(/[。！？!?、\s]/g,'').length<4)out[out.length-1]+=s;else out.push(s)});return out}
 // 裏側の上限（1回400文字・30文）に収まるように分ける。長すぎる1文は「、」で切る
 var API_CHARS=400,API_SENTENCES=30;
@@ -171,12 +175,16 @@ fetch('characters.json?t='+Date.now(),{cache:'no-store'}).then(function(r){retur
 
 // ===== 自動更新 =====
 // GitHubに新しい版を置いたら version.json の数字を上げる。開いている画面は自動で新しい版になる
-var APP_VERSION='1.6.4', busy=false;
+var APP_VERSION='1.6.5', busy=false;
 $('ver').textContent='タダカヨ キャラ声メーカー v'+APP_VERSION;
-function reloadNew(){location.replace(location.pathname+'?v='+Date.now());}
+var newVer='';
+function reloadNew(){sessionStorage.setItem('chara_voice_tried',newVer+'|'+APP_VERSION);sessionStorage.setItem('chara_voice_tried_at',Date.now());location.replace(location.pathname+'?v='+Date.now());}
 function checkUpdate(){
   fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
     if(!j||!j.version||j.version===APP_VERSION)return;
+    // 新しいページがまだ届いていないとき、何度も読み直さないようにする
+    if(sessionStorage.getItem('chara_voice_tried')===j.version+'|'+APP_VERSION&&Date.now()-sessionStorage.getItem('chara_voice_tried_at')<120000)return;
+    newVer=j.version;
     // 何も打っていない・作っている途中でなければ、そのまま新しい版にする
     if(!busy&&!$('text').value.trim()&&!made.length){reloadNew();return}
     $('upd').style.display='flex';
@@ -193,8 +201,8 @@ $('go').onclick=function(){
   if(text.length>MAX){show('err',MAX+'文字までにしてください。');return}
   localStorage.setItem('tadakayo_pass',pass);
   busy=true;$('go').disabled=true;show('wait',cur.name+'が読んでいます…（10〜30秒くらい）');
-  if(!window.TADAKAYO_API){$('go').disabled=false;show('err','アプリの準備中です（管理者に連絡してください）。');return}
-  // 裏側は1回に400文字・30文までなので、分けて順番に頼み、1つのmp3につなぐ
+  if(!window.TADAKAYO_API){busy=false;$('go').disabled=false;show('err','アプリの準備中です（管理者に連絡してください）。');return}
+  // 裏側は1回に400文字・30文までなので、分けて頼み、1つのmp3につなぐ
   var groups=chunkSentences(splitSentences(fixReadings(text))),parts=new Array(groups.length),done=0,nextI=0,stopped=false,ch=cur;
   function fail(m){if(stopped)return;stopped=true;busy=false;$('go').disabled=false;show('err',m);}
   function progress(){if(groups.length>1&&!stopped)show('wait',ch.name+'が読んでいます…（'+done+' / '+groups.length+' できた）');}

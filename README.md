@@ -1,4 +1,4 @@
-# タダカヨちゃんの声メーカー
+# タダカヨ キャラ声メーカー
 
 セリフを入れると、タダカヨちゃん（タダカヨのキャラクター）の声のmp3ができるWebアプリです。
 声は実在しない架空の声で、Fish Audio に非公開で保存してあります。
@@ -11,7 +11,7 @@ GitHub Pages（このリポジトリ）           Google Apps Script（gas/Code.
                                ←──   mp3 を返す
 ```
 
-- 画面（`index.html`）、読み方の辞書（`READINGS`）、文の区切り方はこのリポジトリで直せます。push すれば反映されます
+- 画面（`index.html`）、読み方の辞書（`readings.json`）、文の区切り方はこのリポジトリで直せます。push すれば反映されます
 - Fish Audio のAPIキーは Google Apps Script のスクリプト プロパティにだけ置きます。**このリポジトリには置きません**
 
 ## ファイル
@@ -28,7 +28,7 @@ GitHub Pages（このリポジトリ）           Google Apps Script（gas/Code.
 2. プロジェクトの設定 → スクリプト プロパティに次の3つを入れる
    - `FISH_API_KEY`：Fish Audio のAPIキー
    - `PASSCODE`：メンバーに伝える合言葉
-   - `VOICE_ID`：`b07b35e5079942fdbbb8fe9eb32f548e`
+   - `VOICE_ID`：Fish Audio に保存したタダカヨちゃんの声のID
 3. デプロイ → 新しいデプロイ → ウェブアプリ（実行ユーザー：自分、アクセス：全員）
 4. 出てきたウェブアプリのURLを `config.js` の `window.TADAKAYO_API` に入れる
 

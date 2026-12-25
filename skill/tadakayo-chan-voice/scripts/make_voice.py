@@ -4,7 +4,7 @@ Python 3 の標準ライブラリだけで動く。"""
 from concurrent.futures import ThreadPoolExecutor
 import argparse, base64, json, re, sys, time, unicodedata, urllib.request, urllib.error
 
-SKILL_VERSION = "1.1.0"
+SKILL_VERSION = "1.1.1"
 SITE = "https://sns-voice.github.io/chara-voice/"
 API = "https://script.google.com/macros/s/AKfycbz_ETF4Js44X7-TV_bln2pQTNEugBGCjUtuvExPWF6TpO2eaH6mQ8AUihLTO-2P9U0XPQ/exec"
 MAX_CHARS, MAX_SENTENCES = 400, 30   # 裏側が1回に受け付ける量（長い原稿は自動で分けて頼む）
@@ -30,8 +30,12 @@ def refresh():
               f"今の版は {SKILL_VERSION} です。こちらから入れ直してください：{v.get('zip', SITE + 'about.html')}")
 
 def fix_readings(t):
+    # MAIL の中の AI のように、別の英単語の一部になっているところは直さない
+    az = "A-Za-zＡ-Ｚａ-ｚ"
     for a, b in READINGS:
-        t = t.replace(a, b)
+        guard = re.search(f"[{az}]", a)
+        pat = f"(?<![{az}]){re.escape(a)}(?![{az}])" if guard else re.escape(a)
+        t = re.sub(pat, lambda _: b, t)
     return t
 
 def split_sentences(t):
@@ -77,6 +81,8 @@ def call(sentences, passcode, character):
                 res = json.loads(r.read().decode())
         except urllib.error.URLError as e:
             sys.exit(f"つながりませんでした（{e}）。この環境から script.google.com につなげない可能性があります。")
+        except ValueError:
+            sys.exit("うまくいきませんでした（返事が読めませんでした）。少し待ってから、もう一度ためしてください。")
         if res.get("ok"):
             return base64.b64decode(res["audio"])
         msg = res.get("error", "うまくいきませんでした。")
