@@ -116,7 +116,7 @@ document.querySelectorAll('a.dl').forEach(function(a){
 </script>
 <script>
 // 自動更新：声メーカーと同じ版の番号を見て、新しい版があれば読み直す
-var PAGE_VERSION='1.6.12';
+var PAGE_VERSION='1.6.13';
 function checkUpdate(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
   if(!j||!j.version||j.version===PAGE_VERSION)return;
   var k=j.version+'|'+PAGE_VERSION;if(sessionStorage.getItem('about_tried')===k&&Date.now()-sessionStorage.getItem('about_tried_at')<120000)return;
