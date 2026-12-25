@@ -124,6 +124,7 @@ Fish Audio … タダカヨちゃんの声で読み上げる<br>
 <a href="https://fish.audio/" target="_blank" rel="noopener">fish.audio</a>
 </td></tr>
 </table>
+<p style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:13px 26px;border-radius:999px;background:#d9668f;color:#fff;font-weight:700;text-decoration:none">← キャラ声メーカーにもどる</a></p>
 </main>
 <script>
 // 日本語のファイル名で保存する
@@ -140,7 +141,7 @@ document.querySelectorAll('a.dl').forEach(function(a){
 </script>
 <script>
 // 自動更新：声メーカーと同じ版の番号を見て、新しい版があれば読み直す
-var PAGE_VERSION='1.6.2';
+var PAGE_VERSION='1.6.3';
 function checkUpdate(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
   if(j&&j.version&&j.version!==PAGE_VERSION)location.replace(location.pathname+'?v='+Date.now());}).catch(function(){});}
 checkUpdate();setInterval(checkUpdate,10*60*1000);
