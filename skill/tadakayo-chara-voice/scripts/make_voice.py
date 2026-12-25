@@ -4,7 +4,7 @@ Python 3 の標準ライブラリだけで動く。"""
 from concurrent.futures import ThreadPoolExecutor
 import argparse, base64, json, re, sys, time, unicodedata, urllib.request, urllib.error
 
-SKILL_VERSION = "1.2.2"
+SKILL_VERSION = "1.2.3"
 SITE = "https://sns-voice.github.io/chara-voice/"
 API = "https://script.google.com/macros/s/AKfycbz_ETF4Js44X7-TV_bln2pQTNEugBGCjUtuvExPWF6TpO2eaH6mQ8AUihLTO-2P9U0XPQ/exec"
 MAX_CHARS, MAX_SENTENCES = 400, 30   # 裏側が1回に受け付ける量（長い原稿は自動で分けて頼む）
@@ -61,6 +61,30 @@ def split_sentences(t):
         else:
             out.append(s)
     return out
+
+def tidy(t):
+    """原稿から、読まなくてよいものを外す（絵文字・見出しや箇条書きの記号・URL・時間の目印など）。"""
+    t = re.sub(r"(は、?)[ 　]*https?://[\x21-\x7e]+[ 　]*$", r"\1ホームページへ", t.replace("\r", ""), flags=re.M)
+    t = re.sub(r"[ 　]*https?://[\x21-\x7e]+[ 　]*(?=[をにへではのか])", "ホームページ", t)
+    t = re.sub(r"https?://[\x21-\x7e]+", "", t)
+    t = re.sub("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D\u20E3♪♫]", "", t)
+    out = []
+    for l in t.split("\n"):
+        l = l.strip()
+        if re.match(r"#{1,6}\s", l) or re.fullmatch(r"[*_\s]*【[^】]*】[*_\s]*", l):
+            continue
+        if re.fullmatch(r"[-*_=―ー─━]{2,}", l) or re.fullmatch(r"[（(［\[][^）)］\]]*[）)］\]]", l):
+            continue
+        l = re.sub(r"^(>\s*|[-*+]\s+|[・●○■□◆◇▼▶►※]\s*|[①-⑳]\s*|\d{1,2}[.．)）]\s+)+", "", l)
+        l = re.sub(r"\*\*|__|`", "", l)
+        l = re.sub(r"^([（(［\[]\d{1,2}[:：]\d{2}(\s*[-–〜~～]\s*\d{1,2}[:：]\d{2})?[）)］\]]\s*|\d{1,2}[:：]\d{2}\s*[-–〜~～]\s*\d{1,2}[:：]\d{2}(\s+|$)|\d{1,2}[:：]\d{2}\s+)", "", l)
+        l = re.sub(r"^(ナレーション|ナレーター|セリフ|タダカヨちゃん|マナブくん)\s*[：:]\s*", "", l)
+        l = re.sub(r"\s*(→|⇒)\s*", "、", re.sub(r"[【】]", "", re.sub(r"【([^】]*)】(?=.)", r"\1、", l))).strip()
+        if l and not re.search(r"[。！？!?、」』]$", l):
+            l += "。"
+        if l:
+            out.append(l)
+    return "\n".join(out)
 
 def calm(t):
     """「！」は声が跳ね上がるので「。」として読ませる。"""
@@ -139,7 +163,7 @@ def main():
     chara = find_character(a.character)
     out = a.out or chara["name"] + ".mp3"
     text = a.text if a.text is not None else open(a.file, encoding="utf-8").read()
-    sentences = split_sentences(calm(fix_readings(text.strip())))
+    sentences = split_sentences(calm(fix_readings(tidy(text))))
     if not sentences:
         sys.exit("セリフを入れてください。")
     passcode = unicodedata.normalize("NFKC", a.passcode).strip()

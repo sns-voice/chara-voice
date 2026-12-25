@@ -47,7 +47,7 @@ details[open]>summary::after{content:"－"}
 <ol class="steps">
 <li><b>キャラクターを選ぶ</b><br>今はタダカヨちゃんだけです。</li>
 <li><b>合言葉を入れる</b><br>管理者に聞いてください。一度入れると、次からは入ったままになります。</li>
-<li><b>セリフを入れる</b><br>1回に1000文字まで。1文は30文字くらいまでに短くして、終わりに「。」を付けると、声が安定します。</li>
+<li><b>セリフを入れる</b><br>1回に1000文字まで。AIに書いてもらった原稿も、そのまま貼れます。1文は30文字くらいまでに短くして、終わりに「。」を付けると、声が安定します。</li>
 <li><b>「声を作る」を押す</b><br>できあがるまで、画面を閉じずに待ちます。</li>
 <li><b>聞いて確かめる</b><br>声の調子が変なら、もう一度「声を作る」を押します（作るたびに少し変わります）。読み方がおかしい言葉は、ひらがなかカタカナに直します（例：二十日 → ハツカ）。</li>
 <li><b>「mp3をダウンロード」を押す</b><br>ページを閉じると消えるので、必ず保存してください。</li>
@@ -116,7 +116,7 @@ document.querySelectorAll('a.dl').forEach(function(a){
 </script>
 <script>
 // 自動更新：声メーカーと同じ版の番号を見て、新しい版があれば読み直す
-var PAGE_VERSION='1.6.11';
+var PAGE_VERSION='1.6.12';
 function checkUpdate(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
   if(!j||!j.version||j.version===PAGE_VERSION)return;
   var k=j.version+'|'+PAGE_VERSION;if(sessionStorage.getItem('about_tried')===k&&Date.now()-sessionStorage.getItem('about_tried_at')<120000)return;

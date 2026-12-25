@@ -123,6 +123,7 @@ button:disabled{background:#ecc3d3;box-shadow:none;cursor:default}
 </section>
 
 <div class="tips"><h2>きれいに読ませるコツ</h2><ul>
+<li>AIに書いてもらった原稿も、そのまま貼って大丈夫です（絵文字や見出しは、自動で外して読みます）</li>
 <li>1文は30文字くらいまでに短くすると、声が安定します</li>
 <li>文の終わりには「。」か「？」をつけます（「！」は、声が上がりすぎないように「。」として読みます）</li>
 <li>変に聞こえたら、もう一度「声を作る」を押すと、読み方が少し変わります</li>
@@ -146,6 +147,17 @@ function fixReadings(t){READINGS.forEach(function(r){var k=r[0],o='',i=0,j;
 // 「。」「！」「？」で1文ずつに分ける（長い文の途中で声が低くなるのを防ぐ）。短すぎる文は前につなげる
 function splitSentences(t){var parts=(t.replace(/\r/g,'').match(/[^。！？!?\n]*[。！？!?\n]|[^。！？!?\n]+$/g)||[]).map(function(s){return s.replace(/\n/g,'').trim()}).filter(String),out=[];
   parts.forEach(function(s){if(out.length&&s.replace(/[。！？!?、\s]/g,'').length<4)out[out.length-1]+=s;else out.push(s)});return out}
+// AIが書いた原稿をそのまま貼ってもよいように、読まなくてよいものを外す（絵文字・見出しや箇条書きの記号・URL・時間の目印など）
+function tidy(t){
+  return t.replace(/\r/g,'').replace(/(は、?)[ 　]*https?:\/\/[\x21-\x7e]+[ 　]*$/gm,'$1ホームページへ').replace(/[ 　]*https?:\/\/[\x21-\x7e]+[ 　]*(?=[をにへではのか])/g,'ホームページ').replace(/https?:\/\/[\x21-\x7e]+/g,'').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}♪♫]/gu,'').split('\n').map(function(l){
+    l=l.trim();
+    if(/^#{1,6}\s/.test(l)||/^[*_\s]*【[^】]*】[*_\s]*$/.test(l))return '';
+    if(/^[-*_=―ー─━]{2,}$/.test(l)||/^[（(［\[][^）)］\]]*[）)］\]]$/.test(l))return '';
+    l=l.replace(/^(>\s*|[-*+]\s+|[・●○■□◆◇▼▶►※]\s*|[①-⑳]\s*|\d{1,2}[.．)）]\s+)+/,'').replace(/\*\*|__|`/g,'')
+      .replace(/^([（(［\[]\d{1,2}[:：]\d{2}(\s*[-–〜~～]\s*\d{1,2}[:：]\d{2})?[）)］\]]\s*|\d{1,2}[:：]\d{2}\s*[-–〜~～]\s*\d{1,2}[:：]\d{2}(\s+|$)|\d{1,2}[:：]\d{2}\s+)/,'').replace(/^(ナレーション|ナレーター|セリフ|タダカヨちゃん|マナブくん)\s*[：:]\s*/,'')
+      .replace(/【([^】]*)】(?=.)/g,'$1、').replace(/[【】]/g,'').replace(/\s*(→|⇒)\s*/g,'、').trim();
+    if(l&&!/[。！？!?、」』]$/.test(l))l+='。';
+    return l}).filter(String).join('\n')}
 // 落ち着いて読ませる：「！」は声が跳ね上がるので「。」として読ませ、短い文は2文ずつ続けて読ませる（長くつなげると途中で声が低くなる）
 var PAIR_CHARS=60;
 function calm(t){return t.replace(/[！!]*[？?][！!？?]*/g,'？').replace(/[！!]+/g,'。').replace(/。{2,}/g,'。')}
@@ -181,7 +193,7 @@ fetch('characters.json?t='+Date.now(),{cache:'no-store'}).then(function(r){retur
 
 // ===== 自動更新 =====
 // GitHubに新しい版を置いたら version.json の数字を上げる。開いている画面は自動で新しい版になる
-var APP_VERSION='1.6.11', busy=false;
+var APP_VERSION='1.6.12', busy=false;
 $('ver').textContent='タダカヨ キャラ声メーカー v'+APP_VERSION;
 var newVer='';
 function reloadNew(){sessionStorage.setItem('chara_voice_tried',newVer+'|'+APP_VERSION);sessionStorage.setItem('chara_voice_tried_at',Date.now());location.replace(location.pathname+'?v='+Date.now());}
@@ -204,12 +216,13 @@ $('go').onclick=function(){
   var text=$('text').value.trim(),pass=$('pass').value.normalize('NFKC').trim();
   if(!pass){show('err','合言葉を入れてください。');return}
   if(!text){show('err','セリフを入れてください。');return}
+  if(!tidy(text)){show('err','読むセリフがありません。');return}
   if(text.length>MAX){show('err',MAX+'文字までにしてください。');return}
   localStorage.setItem('tadakayo_pass',pass);
   busy=true;$('go').disabled=true;show('wait',cur.name+'が読んでいます…（10〜30秒くらい）');
   if(!window.TADAKAYO_API){busy=false;$('go').disabled=false;show('err','アプリの準備中です（管理者に連絡してください）。');return}
   // 裏側は1回に400文字・30文までなので、分けて頼み、1つのmp3につなぐ
-  var groups=chunkSentences(pairSentences(splitSentences(calm(fixReadings(text))))),parts=new Array(groups.length),done=0,nextI=0,stopped=false,ch=cur;
+  var groups=chunkSentences(pairSentences(splitSentences(calm(fixReadings(tidy(text)))))),parts=new Array(groups.length),done=0,nextI=0,stopped=false,ch=cur;
   function fail(m){if(stopped)return;stopped=true;busy=false;$('go').disabled=false;show('err',m);}
   function progress(){if(groups.length>1&&!stopped)show('wait',ch.name+'が読んでいます…（'+done+' / '+groups.length+' できた）');}
   function finish(){
