@@ -2,20 +2,12 @@
  {
   "id": "tadakayo",
   "name": "タダカヨちゃん",
-  "image": "tadakayo.webp",
-  "w": 480,
-  "h": 671,
-  "bubble": "セリフを入れてね！<br>わたしが読むよ♪",
   "example": "例：こんにちは、タダカヨちゃんです！新しい講座が始まるよ。",
   "ready": true
  },
  {
   "id": "manabu",
   "name": "マナブくん",
-  "image": "",
-  "w": 700,
-  "h": 978,
-  "bubble": "セリフを入れてね！<br>ぼくが読むよ！",
   "example": "例：こんにちは、マナブくんです！一緒に学ぼう。",
   "ready": false
  }

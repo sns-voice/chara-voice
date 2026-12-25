@@ -27,7 +27,7 @@ th{background:#fdf0f5;white-space:nowrap;width:30%}
 </style></head><body><main>
 <div class="top"><div><h1>タダカヨちゃんの声</h1>
 <p class="lead">タダカヨちゃんの声ができました。まずは聞いてみてください。</p>
-<p><a href="./">← キャラ声メーカーにもどる</a></p></div><img src="tadakayo.webp" alt="タダカヨちゃん" width="700" height="978"></div>
+<p><a href="./">← キャラ声メーカーにもどる</a></p></div><img src="tadakayo.webp" alt="タダカヨちゃん" width="480" height="671"></div>
 
 <h2>🎧 声のサンプル</h2>
 <div class="card"><div class="ttl">自己紹介</div><div class="txt">こんにちは、タダカヨちゃんです！ケアマネさんのお仕事を、アイシーティーでラクにする、お手伝いをしているよ。わからないことがあったら、いつでも聞いてね！</div>
@@ -103,12 +103,12 @@ Fish Audio … タダカヨちゃんの声で読み上げる<br>
 <tr><th>APIキー<br><span class="note">Fish Audio を使うための鍵</span></th><td>タダカヨの Google アカウントの中（スクリプト プロパティ）にだけ保管しています。画面・GitHub・スキルのZIPには入っていません。メンバーにも、ページを見た人にも見えません。</td></tr>
 <tr><th>合言葉</th><td>合言葉がないと声は作れません。合言葉は Google 側で確かめます。GitHub やスキルのZIPには入っていません。<br>声メーカーは、次から打たなくてすむように、合言葉をその人のスマホ・パソコンのブラウザにだけ覚えさせます。<br>合言葉は管理者がいつでも変えられ、変えた瞬間から古い合言葉では作れなくなります。</td></tr>
 <tr><th>送られるもの</th><td>入力したセリフの文字だけです。名前やメールアドレスなど、使った人の情報は送りません。ログインもいりません。</td></tr>
-<tr><th>保存</th><td>作った音声とセリフは、タダカヨの Google にも GitHub にも保存しません。音声はその人の端末にだけ届きます（ダウンロードしなければ、ページを閉じると消えます）。<br>エラーのときだけ、原因を調べるために Fish Audio からのエラー内容を Google の記録に短く残します（セリフの文字は残しません）。<br>Fish Audio 側での扱いは、Fish Audio の規約・プライバシーポリシーに従います。</td></tr>
+<tr><th>保存</th><td>作った音声とセリフは、タダカヨの Google にも GitHub にも保存しません。音声はその人の端末にだけ届きます（ダウンロードしなければ、ページを閉じると消えます）。<br>エラーのときだけ、原因を調べるために Fish Audio からのエラー内容を Google の記録に短く残します（セリフの文字は残しません）。<br>Fish Audio には、読み上げのためにセリフが送られます。Fish Audio の<a href="https://fish.audio/terms/" target="_blank" rel="noopener">規約</a>では、送られた内容がAIの改良（学習）に使われることがあるとされています。</td></tr>
 <tr><th>声</th><td>実在の人の声は使っていない、架空のオリジナルの声です。Fish Audio に<b>非公開</b>で保存していて、ほかの Fish Audio の利用者は使えません。</td></tr>
 <tr><th>ページの公開範囲</th><td>声メーカーと紹介ページは、URLを知っている人が開けるページです。検索エンジンには出ないように設定しています。ページを開けても、合言葉がなければ声は作れません。</td></tr>
 <tr><th>プログラムの公開</th><td>画面のプログラムは GitHub で公開しています（だれでも中身を確かめられます）。鍵や合言葉などの秘密は入っていません。</td></tr>
 <tr><th>もしものとき</th><td>合言葉が外にもれた → 管理者が合言葉を変えれば止まります。<br>APIキーがもれた → Fish Audio でキーを消して作り直し、Google の設定を入れかえます。<br>サービスをやめる → Google の公開を止めれば、声メーカーもスキルも使えなくなります。</td></tr>
-<tr><th>管理</th><td>画面：GitHub の組織「sns-voice」<br>裏側・APIキー・合言葉：タダカヨの Google アカウント<br>声：Fish Audio（有料プラン・商用利用可）</td></tr>
+<tr><th>管理</th><td>画面：GitHub の組織「sns-voice」<br>裏側・APIキー・合言葉：タダカヨの Google アカウント<br>声：Fish Audio（有料プランを契約中。<a href="https://fish.audio/plan/" target="_blank" rel="noopener">公式の説明</a>では、有料プランで作った音声は商用利用でき、クレジット表記もいりません）</td></tr>
 </table>
 
 <h2>📋 声について</h2>
@@ -140,7 +140,7 @@ document.querySelectorAll('a.dl').forEach(function(a){
 </script>
 <script>
 // 自動更新：声メーカーと同じ版の番号を見て、新しい版があれば読み直す
-var PAGE_VERSION='1.6.1';
+var PAGE_VERSION='1.6.2';
 function checkUpdate(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
   if(j&&j.version&&j.version!==PAGE_VERSION)location.replace(location.pathname+'?v='+Date.now());}).catch(function(){});}
 checkUpdate();setInterval(checkUpdate,10*60*1000);
