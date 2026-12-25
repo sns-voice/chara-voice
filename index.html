@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>タダカヨちゃんの声メーカー</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff6f9;color:#4a3f47;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7}
+main{max-width:560px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:22px;margin:0 0 4px;color:#d0628a}
+.sub{font-size:14px;color:#8a7a85;margin:0 0 18px}
+label{display:block;font-weight:bold;font-size:14px;margin:14px 0 6px}
+textarea,input{width:100%;font:inherit;font-size:16px;border:1px solid #f3cddc;border-radius:12px;padding:12px;background:#ffffff;color:inherit}
+textarea{min-height:140px;resize:vertical}
+.count{text-align:right;font-size:12px;color:#9a8a95;margin-top:4px}
+.count.over{color:#c4486f;font-weight:bold}
+button{display:block;width:100%;margin:16px 0 0;padding:14px;border:0;border-radius:14px;background:#d9668f;color:#fff;font:inherit;font-size:17px;font-weight:bold;cursor:pointer}
+button:disabled{background:#ecc3d3;cursor:default}
+.msg{margin:14px 0 0;padding:10px 12px;border-radius:10px;font-size:14px;display:none}
+.msg.err{display:block;background:#fde4ec;color:#a33a60}
+.msg.wait{display:block;background:#eaf4fb;color:#4f6b80}
+.result{margin:18px 0 0;padding:14px;background:#ffffff;border:1px solid #f3dbe5;border-radius:14px;display:none}
+.result audio{width:100%}
+.dl{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:12px;background:#3f9c86;color:#fff;text-decoration:none;font-weight:bold}
+.tips{margin:26px 0 0;padding:14px;background:#eaf4fb;border-radius:14px;font-size:13px;color:#4f5f6e}
+.tips h2{font-size:15px;margin:0 0 6px}
+.tips ul{margin:0;padding-left:1.2em}
+.hist{margin:20px 0 0}
+.hist h2{font-size:15px;margin:0 0 6px}
+.hist div{font-size:13px;padding:8px 10px;border-bottom:1px solid #f3dbe5;display:flex;gap:8px;align-items:center}
+.hist div span{flex:1}
+.hist a{color:#3f9c86;font-weight:bold;white-space:nowrap}
+</style></head><body><main>
+<h1>タダカヨちゃんの声メーカー</h1>
+<p class="sub">セリフを入れて「声を作る」を押すと、タダカヨちゃんの声のmp3ができます。</p>
+
+<label for="pass">合言葉</label>
+<input id="pass" type="password" autocomplete="off" placeholder="管理者から聞いた合言葉">
+
+<label for="text">セリフ</label>
+<textarea id="text" placeholder="例：こんにちは、タダカヨちゃんです！新しい講座が始まるよ。"></textarea>
+<div class="count" id="count">0 / 400文字</div>
+
+<button id="go">声を作る</button>
+<div class="msg" id="msg"></div>
+
+<div class="result" id="result">
+  <audio id="player" controls></audio>
+  <a class="dl" id="dl" download>mp3をダウンロード</a>
+</div>
+
+<div class="hist" id="histBox" style="display:none"><h2>さっき作った声</h2><div id="hist" style="display:block;padding:0;border:0"></div></div>
+
+<div class="tips"><h2>きれいに読ませるコツ</h2><ul>
+<li>文の終わりに「。」「！」「？」をつけると、1文ずつ元気に読みます</li>
+<li>区切りたいところに「、」を入れると、少し間があきます</li>
+<li>読み方がおかしい言葉は、ひらがなかカタカナで書くと直ります（例：二十日 → ハツカ）</li>
+<li>ICT・MCS・FAX・PC・AI は、自動で正しく読みます</li>
+</ul></div>
+</main>
+<script src="config.js"></script>
+<script>
+// 読み方を直す言葉（左を右の読みにして読ませる）。ここを直せば、GitHubの更新だけで反映されます
+var READINGS=[['ICT','アイシーティー'],['ＩＣＴ','アイシーティー'],['MCS','エムシーエス'],['ＭＣＳ','エムシーエス'],['FAX','ファックス'],['ＦＡＸ','ファックス'],['PC','ピーシー'],['ＰＣ','ピーシー'],['AI','エーアイ'],['ＡＩ','エーアイ']];
+function fixReadings(t){READINGS.forEach(function(r){t=t.split(r[0]).join(r[1])});return t}
+// 「。」「！」「？」で1文ずつに分ける（長い文の途中で声が低くなるのを防ぐ）。短すぎる文は前につなげる
+function splitSentences(t){var parts=t.replace(/\r/g,'').split(/(?<=[。！？!?\n])/).map(function(s){return s.replace(/\n/g,'').trim()}).filter(String),out=[];
+  parts.forEach(function(s){if(out.length&&s.replace(/[。！？!?、\s]/g,'').length<4)out[out.length-1]+=s;else out.push(s)});return out}
+var $=function(id){return document.getElementById(id)};
+var MAX=400, made=[];
+$('pass').value=localStorage.getItem('tadakayo_pass')||'';
+function upd(){var n=$('text').value.trim().length;$('count').textContent=n+' / '+MAX+'文字';$('count').className='count'+(n>MAX?' over':'');}
+$('text').addEventListener('input',upd);upd();
+function show(cls,t){var m=$('msg');m.className='msg '+cls;m.textContent=t;}
+function stamp(){var d=new Date(),z=function(n){return('0'+n).slice(-2)};return d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'_'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds());}
+$('go').onclick=function(){
+  var text=$('text').value.trim(),pass=$('pass').value.trim();
+  if(!pass){show('err','合言葉を入れてください。');return}
+  if(!text){show('err','セリフを入れてください。');return}
+  if(text.length>MAX){show('err',MAX+'文字までにしてください。');return}
+  localStorage.setItem('tadakayo_pass',pass);
+  $('go').disabled=true;show('wait','タダカヨちゃんが読んでいます…（10〜30秒くらい）');
+  if(!window.TADAKAYO_API){$('go').disabled=false;show('err','アプリの準備中です（管理者に連絡してください）。');return}
+  fetch(window.TADAKAYO_API,{method:'POST',body:JSON.stringify({sentences:splitSentences(fixReadings(text)),passcode:pass})})
+  .then(function(r){return r.json()}).then(function(r){
+    $('go').disabled=false;
+    if(!r||!r.ok){show('err',(r&&r.error)||'うまくいきませんでした。');return}
+    $('msg').className='msg';
+    var bin=atob(r.audio),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'})),name='タダカヨちゃん_'+stamp()+'.mp3';
+    $('player').src=url;$('dl').href=url;$('dl').download=name;$('result').style.display='block';$('player').play().catch(function(){});
+    made.unshift({t:text,url:url,name:name});
+    $('histBox').style.display='block';
+    $('hist').innerHTML='';made.slice(0,10).forEach(function(h){var d=document.createElement('div'),s=document.createElement('span'),a=document.createElement('a');s.textContent=h.t.length>40?h.t.slice(0,40)+'…':h.t;a.href=h.url;a.download=h.name;a.textContent='保存';d.appendChild(s);d.appendChild(a);$('hist').appendChild(d);});
+  }).catch(function(e){$('go').disabled=false;show('err','つながりませんでした。電波のよいところで、もう一度押してください。');});
+};
+</script></body></html>
