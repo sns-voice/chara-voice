@@ -17,7 +17,7 @@ var MAX_SENTENCES = 30;   // 1回に作れる文の数
 var FISH_MODEL = 's3-pro-free';
 
 function doGet() {
-  return json({ ok: true, app: 'tadakayo-voice', version: 2 });
+  return json({ ok: true, app: 'tadakayo-voice', version: 3 });
 }
 
 function doPost(e) {
@@ -44,7 +44,8 @@ function makeVoice(sentences, passcode, character) {
     return {
       url: 'https://api.fish.audio/v1/tts', method: 'post', contentType: 'application/json',
       headers: { 'Authorization': 'Bearer ' + key, 'model': FISH_MODEL },
-      payload: JSON.stringify({ text: s, reference_id: voice, format: 'mp3', normalize: true }),
+      // latency: 'normal' … これがないと、3秒のところに「プチッ」という音が入ることがある
+      payload: JSON.stringify({ text: s, reference_id: voice, format: 'mp3', normalize: true, latency: 'normal' }),
       muteHttpExceptions: true
     };
   }));
