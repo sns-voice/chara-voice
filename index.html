@@ -123,7 +123,9 @@ button:disabled{background:#ecc3d3;box-shadow:none;cursor:default}
 </section>
 
 <div class="tips"><h2>きれいに読ませるコツ</h2><ul>
-<li>文の終わりに「。」「！」「？」をつけると、1文ずつきれいに読みます</li>
+<li>1文は30文字くらいまでに短くすると、声が安定します</li>
+<li>文の終わりには「。」か「？」をつけます（「！」は、声が上がりすぎないように「。」として読みます）</li>
+<li>変に聞こえたら、もう一度「声を作る」を押すと、読み方が少し変わります</li>
 <li>区切りたいところに「、」を入れると、少し間があきます</li>
 <li>読み方がおかしい言葉は、ひらがなかカタカナで書くと直ります（例：二十日 → ハツカ）</li>
 <li>ICT・MCS・FAX・PC・AI は、自動で正しく読みます</li>
@@ -144,6 +146,10 @@ function fixReadings(t){READINGS.forEach(function(r){var k=r[0],o='',i=0,j;
 // 「。」「！」「？」で1文ずつに分ける（長い文の途中で声が低くなるのを防ぐ）。短すぎる文は前につなげる
 function splitSentences(t){var parts=(t.replace(/\r/g,'').match(/[^。！？!?\n]*[。！？!?\n]|[^。！？!?\n]+$/g)||[]).map(function(s){return s.replace(/\n/g,'').trim()}).filter(String),out=[];
   parts.forEach(function(s){if(out.length&&s.replace(/[。！？!?、\s]/g,'').length<4)out[out.length-1]+=s;else out.push(s)});return out}
+// 落ち着いて読ませる：「！」は声が跳ね上がるので「。」として読ませ、短い文は2文ずつ続けて読ませる（長くつなげると途中で声が低くなる）
+var PAIR_CHARS=60;
+function calm(t){return t.replace(/[！!]*[？?][！!？?]*/g,'？').replace(/[！!]+/g,'。').replace(/。{2,}/g,'。')}
+function pairSentences(list){var out=[],paired=false;list.forEach(function(s){if(out.length&&!paired&&out[out.length-1].length+s.length<=PAIR_CHARS){out[out.length-1]+=s;paired=true}else{out.push(s);paired=false}});return out}
 // 裏側の上限（1回400文字・30文）に収まるように分ける。長すぎる1文は「、」で切る
 var API_CHARS=400,API_SENTENCES=30;
 function chunkSentences(list){var flat=[],out=[],g=[],n=0;
@@ -175,7 +181,7 @@ fetch('characters.json?t='+Date.now(),{cache:'no-store'}).then(function(r){retur
 
 // ===== 自動更新 =====
 // GitHubに新しい版を置いたら version.json の数字を上げる。開いている画面は自動で新しい版になる
-var APP_VERSION='1.6.10', busy=false;
+var APP_VERSION='1.6.11', busy=false;
 $('ver').textContent='タダカヨ キャラ声メーカー v'+APP_VERSION;
 var newVer='';
 function reloadNew(){sessionStorage.setItem('chara_voice_tried',newVer+'|'+APP_VERSION);sessionStorage.setItem('chara_voice_tried_at',Date.now());location.replace(location.pathname+'?v='+Date.now());}
@@ -203,7 +209,7 @@ $('go').onclick=function(){
   busy=true;$('go').disabled=true;show('wait',cur.name+'が読んでいます…（10〜30秒くらい）');
   if(!window.TADAKAYO_API){busy=false;$('go').disabled=false;show('err','アプリの準備中です（管理者に連絡してください）。');return}
   // 裏側は1回に400文字・30文までなので、分けて頼み、1つのmp3につなぐ
-  var groups=chunkSentences(splitSentences(fixReadings(text))),parts=new Array(groups.length),done=0,nextI=0,stopped=false,ch=cur;
+  var groups=chunkSentences(pairSentences(splitSentences(calm(fixReadings(text))))),parts=new Array(groups.length),done=0,nextI=0,stopped=false,ch=cur;
   function fail(m){if(stopped)return;stopped=true;busy=false;$('go').disabled=false;show('err',m);}
   function progress(){if(groups.length>1&&!stopped)show('wait',ch.name+'が読んでいます…（'+done+' / '+groups.length+' できた）');}
   function finish(){

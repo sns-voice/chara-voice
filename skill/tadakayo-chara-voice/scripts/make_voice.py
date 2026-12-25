@@ -4,7 +4,7 @@ Python 3 の標準ライブラリだけで動く。"""
 from concurrent.futures import ThreadPoolExecutor
 import argparse, base64, json, re, sys, time, unicodedata, urllib.request, urllib.error
 
-SKILL_VERSION = "1.2.1"
+SKILL_VERSION = "1.2.2"
 SITE = "https://sns-voice.github.io/chara-voice/"
 API = "https://script.google.com/macros/s/AKfycbz_ETF4Js44X7-TV_bln2pQTNEugBGCjUtuvExPWF6TpO2eaH6mQ8AUihLTO-2P9U0XPQ/exec"
 MAX_CHARS, MAX_SENTENCES = 400, 30   # 裏側が1回に受け付ける量（長い原稿は自動で分けて頼む）
@@ -60,6 +60,21 @@ def split_sentences(t):
             out[-1] += s
         else:
             out.append(s)
+    return out
+
+def calm(t):
+    """「！」は声が跳ね上がるので「。」として読ませる。"""
+    t = re.sub(r"[！!]*[？?][！!？?]*", "？", t)
+    return re.sub(r"。{2,}", "。", re.sub(r"[！!]+", "。", t))
+
+def pair_sentences(sentences, limit=60):
+    """短い文は2文ずつ続けて読ませる（長くつなげると途中で声が低くなる）。"""
+    out, paired = [], False
+    for s in sentences:
+        if out and not paired and len(out[-1]) + len(s) <= limit:
+            out[-1] += s; paired = True
+        else:
+            out.append(s); paired = False
     return out
 
 def chunks(sentences):
@@ -124,11 +139,11 @@ def main():
     chara = find_character(a.character)
     out = a.out or chara["name"] + ".mp3"
     text = a.text if a.text is not None else open(a.file, encoding="utf-8").read()
-    sentences = split_sentences(fix_readings(text.strip()))
+    sentences = split_sentences(calm(fix_readings(text.strip())))
     if not sentences:
         sys.exit("セリフを入れてください。")
     passcode = unicodedata.normalize("NFKC", a.passcode).strip()
-    groups = list(chunks(sentences))
+    groups = list(chunks(pair_sentences(sentences)))
     print(f"作っています…（{len(groups)}回に分けて頼みます）", file=sys.stderr)
     with ThreadPoolExecutor(3) as ex:   # 速くするため、最大3つまで同時に頼む
         audio = list(ex.map(lambda g: call(g, passcode, chara["id"]), groups))
