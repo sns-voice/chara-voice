@@ -41,4 +41,4 @@ GitHub Pages（このリポジトリ）           Google Apps Script（gas/Code.
 ## キャラクターを増やすとき（例：マナブくん）
 1. Fish Audio に声を保存して、声のIDを控える
 2. Google のスクリプト プロパティに `VOICE_ID_MANABU` を足して、声のIDを入れる（コードの貼り直し・デプロイは不要）
-3. `characters.json` のそのキャラクターの `ready` を `true` にする
+3. `characters.json` のそのキャラクターの `ready` を `true` にする（声メーカーとスキルの両方で使えるようになる。スキルのZIPの作り直しは不要）

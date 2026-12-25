@@ -58,7 +58,7 @@ details[open]>summary::after{content:"－"}
 <p>読み方がおかしい言葉があったら、広報担当に教えてください。</p>
 </div></details>
 <details id="skill"><summary><b>🤖 Claude・Codexで使う（ZIP）</b><span>「タダカヨちゃんの声で読んで」と頼むだけ</span></summary><div class="in">
-<a class="dl" href="skill/tadakayo-chan-voice.zip" download="tadakayo-chan-voice.zip">⬇ スキルをダウンロード（ZIP）</a>
+<a class="dl" href="skill/tadakayo-chara-voice.zip" download="tadakayo-chara-voice.zip">⬇ スキルをダウンロード（ZIP）</a>
 <table>
 <tr><th>Claude</th><td>設定 → 機能 → スキル で、ZIPをアップロード（「コードの実行」はオン）</td></tr>
 <tr><th>Claude Code</th><td>ZIPを展開して <code>~/.claude/skills/</code> に入れる</td></tr>
@@ -104,7 +104,7 @@ document.querySelectorAll('a.dl').forEach(function(a){
 </script>
 <script>
 // 自動更新：声メーカーと同じ版の番号を見て、新しい版があれば読み直す
-var PAGE_VERSION='1.6.5';
+var PAGE_VERSION='1.6.6';
 function checkUpdate(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
   if(!j||!j.version||j.version===PAGE_VERSION)return;
   var k=j.version+'|'+PAGE_VERSION;if(sessionStorage.getItem('about_tried')===k&&Date.now()-sessionStorage.getItem('about_tried_at')<120000)return;

@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""タダカヨちゃんの声で mp3 を作る（声メーカーと同じ裏側を使う）。
+"""タダカヨのキャラクターの声で mp3 を作る（声メーカーと同じ裏側を使う）。
 Python 3 の標準ライブラリだけで動く。"""
 from concurrent.futures import ThreadPoolExecutor
 import argparse, base64, json, re, sys, time, unicodedata, urllib.request, urllib.error
 
-SKILL_VERSION = "1.1.1"
+SKILL_VERSION = "1.2.0"
 SITE = "https://sns-voice.github.io/chara-voice/"
 API = "https://script.google.com/macros/s/AKfycbz_ETF4Js44X7-TV_bln2pQTNEugBGCjUtuvExPWF6TpO2eaH6mQ8AUihLTO-2P9U0XPQ/exec"
 MAX_CHARS, MAX_SENTENCES = 400, 30   # 裏側が1回に受け付ける量（長い原稿は自動で分けて頼む）
 READINGS = [("ICT", "アイシーティー"), ("ＩＣＴ", "アイシーティー"), ("MCS", "エムシーエス"), ("ＭＣＳ", "エムシーエス"),
             ("FAX", "ファックス"), ("ＦＡＸ", "ファックス"), ("PC", "ピーシー"), ("ＰＣ", "ピーシー"), ("AI", "エーアイ"), ("ＡＩ", "エーアイ")]
+
+CHARACTERS = [{"id": "tadakayo", "name": "タダカヨちゃん", "ready": True}]
 
 def get_json(url):
     try:
@@ -20,14 +22,26 @@ def get_json(url):
 
 def refresh():
     """自動更新：最新の読み方の辞書を読み、スキルに新しい版があれば知らせる。つながらなければ手元のまま動く。"""
-    global READINGS
+    global READINGS, CHARACTERS
     j = get_json(SITE + "readings.json")
     if j and j.get("readings"):
         READINGS = [tuple(x) for x in j["readings"]]
+    c = get_json(SITE + "characters.json")
+    if isinstance(c, list) and c:
+        CHARACTERS = c
     v = get_json(SITE + "skill/version.json")
     if v and v.get("version") and v["version"] != SKILL_VERSION:
-        print(f"【お知らせ】タダカヨちゃんの声スキルに新しい版（{v['version']}）があります。"
+        print(f"【お知らせ】タダカヨ キャラ声スキルに新しい版（{v['version']}）があります。"
               f"今の版は {SKILL_VERSION} です。こちらから入れ直してください：{v.get('zip', SITE + 'about.html')}")
+
+def find_character(name):
+    """名前（タダカヨちゃん）でも id（tadakayo）でも選べる。"""
+    for c in CHARACTERS:
+        if name in (c["id"], c["name"]):
+            if not c.get("ready"):
+                sys.exit(f"{c['name']}の声は、まだ準備中です。")
+            return c
+    sys.exit(f"「{name}」というキャラクターはいません。使えるのは：" + "、".join(c["name"] for c in CHARACTERS if c.get("ready")))
 
 def fix_readings(t):
     # MAIL の中の AI のように、別の英単語の一部になっているところは直さない
@@ -91,15 +105,24 @@ def call(sentences, passcode, character):
         sys.exit(msg)
 
 def main():
-    ap = argparse.ArgumentParser(description="タダカヨちゃんの声で mp3 を作る")
-    ap.add_argument("--passcode", required=True, help="管理者から聞いた合言葉")
-    g = ap.add_mutually_exclusive_group(required=True)
+    ap = argparse.ArgumentParser(description="タダカヨのキャラクターの声で mp3 を作る")
+    ap.add_argument("--passcode", help="管理者から聞いた合言葉")
+    g = ap.add_mutually_exclusive_group()
     g.add_argument("--text", help="読ませるセリフ")
     g.add_argument("--file", help="読ませる原稿のテキストファイル（UTF-8）")
-    ap.add_argument("--out", default="タダカヨちゃん.mp3", help="保存するファイル名")
-    ap.add_argument("--character", default="tadakayo", help="キャラクターのid（characters.json の id。今は tadakayo だけ）")
+    ap.add_argument("--out", help="保存するファイル名（省くとキャラクターの名前になる）")
+    ap.add_argument("--character", default="tadakayo", help="キャラクターの名前か id")
+    ap.add_argument("--list", action="store_true", help="使えるキャラクターを表示する")
     a = ap.parse_args()
     refresh()
+    if a.list:
+        for c in CHARACTERS:
+            print(c["name"] + ("" if c.get("ready") else "（準備中）"))
+        return
+    if not a.passcode or (a.text is None and a.file is None):
+        ap.error("--passcode と、--text か --file が必要です")
+    chara = find_character(a.character)
+    out = a.out or chara["name"] + ".mp3"
     text = a.text if a.text is not None else open(a.file, encoding="utf-8").read()
     sentences = split_sentences(fix_readings(text.strip()))
     if not sentences:
@@ -108,11 +131,11 @@ def main():
     groups = list(chunks(sentences))
     print(f"作っています…（{len(groups)}回に分けて頼みます）", file=sys.stderr)
     with ThreadPoolExecutor(3) as ex:   # 速くするため、最大3つまで同時に頼む
-        audio = list(ex.map(lambda g: call(g, passcode, a.character), groups))
+        audio = list(ex.map(lambda g: call(g, passcode, chara["id"]), groups))
     parts = [b if i == 0 else strip_id3(b) for i, b in enumerate(audio)]
-    with open(a.out, "wb") as f:
+    with open(out, "wb") as f:
         f.write(b"".join(parts))
-    print(f"できました：{a.out}（{len(sentences)}文）")
+    print(f"できました：{out}（{len(sentences)}文）")
 
 if __name__ == "__main__":
     main()
