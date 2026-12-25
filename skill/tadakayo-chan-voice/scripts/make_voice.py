@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""タダカヨちゃんの声で mp3 を作る（声メーカーと同じ裏側を使う）。
+Python 3 の標準ライブラリだけで動く。"""
+import argparse, base64, json, re, sys, time, unicodedata, urllib.request, urllib.error
+
+API = "https://script.google.com/macros/s/AKfycbz_ETF4Js44X7-TV_bln2pQTNEugBGCjUtuvExPWF6TpO2eaH6mQ8AUihLTO-2P9U0XPQ/exec"
+MAX_CHARS, MAX_SENTENCES = 400, 30   # 裏側が1回に受け付ける量（長い原稿は自動で分けて頼む）
+READINGS = [("ICT", "アイシーティー"), ("ＩＣＴ", "アイシーティー"), ("MCS", "エムシーエス"), ("ＭＣＳ", "エムシーエス"),
+            ("FAX", "ファックス"), ("ＦＡＸ", "ファックス"), ("PC", "ピーシー"), ("ＰＣ", "ピーシー"), ("AI", "エーアイ"), ("ＡＩ", "エーアイ")]
+
+def fix_readings(t):
+    for a, b in READINGS:
+        t = t.replace(a, b)
+    return t
+
+def split_sentences(t):
+    parts = [s.replace("\n", "").strip() for s in re.split(r"(?<=[。！？!?\n])", t.replace("\r", ""))]
+    out = []
+    for s in filter(None, parts):
+        if out and len(re.sub(r"[。！？!?、\s]", "", s)) < 4:
+            out[-1] += s
+        else:
+            out.append(s)
+    return out
+
+def chunks(sentences):
+    """裏側の上限に収まるように分ける。1文が長すぎるときは「、」で切る。"""
+    flat = []
+    for s in sentences:
+        while len(s) > MAX_CHARS:
+            cut = s.rfind("、", 0, MAX_CHARS)
+            cut = cut + 1 if cut > 0 else MAX_CHARS
+            flat.append(s[:cut]); s = s[cut:]
+        if s:
+            flat.append(s)
+    group, n = [], 0
+    for s in flat:
+        if group and (n + len(s) > MAX_CHARS or len(group) >= MAX_SENTENCES):
+            yield group; group, n = [], 0
+        group.append(s); n += len(s)
+    if group:
+        yield group
+
+def strip_id3(b):
+    if b[:3] == b"ID3" and len(b) > 10:
+        size = (b[6] & 0x7F) << 21 | (b[7] & 0x7F) << 14 | (b[8] & 0x7F) << 7 | (b[9] & 0x7F)
+        return b[10 + size:]
+    return b
+
+def call(sentences, passcode):
+    body = json.dumps({"sentences": sentences, "passcode": passcode}).encode()
+    req = urllib.request.Request(API, data=body, headers={"Content-Type": "text/plain;charset=utf-8"})
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                res = json.loads(r.read().decode())
+        except urllib.error.URLError as e:
+            sys.exit(f"つながりませんでした（{e}）。この環境から script.google.com につなげない可能性があります。")
+        if res.get("ok"):
+            return base64.b64decode(res["audio"])
+        msg = res.get("error", "うまくいきませんでした。")
+        if "混み合" in msg and attempt < 2:
+            time.sleep(30); continue
+        sys.exit(msg)
+
+def main():
+    ap = argparse.ArgumentParser(description="タダカヨちゃんの声で mp3 を作る")
+    ap.add_argument("--passcode", required=True, help="管理者から聞いた合言葉")
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--text", help="読ませるセリフ")
+    g.add_argument("--file", help="読ませる原稿のテキストファイル（UTF-8）")
+    ap.add_argument("--out", default="タダカヨちゃん.mp3", help="保存するファイル名")
+    a = ap.parse_args()
+    text = a.text if a.text is not None else open(a.file, encoding="utf-8").read()
+    sentences = split_sentences(fix_readings(text.strip()))
+    if not sentences:
+        sys.exit("セリフを入れてください。")
+    passcode = unicodedata.normalize("NFKC", a.passcode).strip()
+    parts = []
+    groups = list(chunks(sentences))
+    for i, grp in enumerate(groups, 1):
+        print(f"作っています… {i}/{len(groups)}", file=sys.stderr)
+        audio = call(grp, passcode)
+        parts.append(audio if not parts else strip_id3(audio))
+    with open(a.out, "wb") as f:
+        f.write(b"".join(parts))
+    print(f"できました：{a.out}（{len(sentences)}文）")
+
+if __name__ == "__main__":
+    main()

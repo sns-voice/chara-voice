@@ -12,13 +12,14 @@ p.lead{color:#8a7a85;font-size:15px;margin:0 0 20px}
 .ttl{font-weight:700;color:#d0628a;font-size:17px}
 .txt{font-size:13px;color:#8a7a85;margin:2px 0 8px}
 audio{width:100%}
-a.dl{display:inline-block;margin-top:8px;background:#3f9c86;color:#fff;text-decoration:none;border-radius:10px;padding:7px 14px;font-size:14px;font-weight:700}
+a.dl{cursor:pointer;display:inline-block;margin-top:8px;background:#3f9c86;color:#fff;text-decoration:none;border-radius:10px;padding:7px 14px;font-size:14px;font-weight:700}
 .flow{display:flex;flex-direction:column;gap:0}
 .step{background:#fff;border:1px solid #f3cddc;border-radius:14px;padding:12px 14px}
 .step b{color:#d0628a}
 .arrow{text-align:center;color:#e7a9c0;font-size:20px;line-height:1.4}
 .box{background:#eaf4fb;border-radius:12px;padding:12px 14px;font-size:14px;margin:12px 0}
 a{color:#d0628a;word-break:break-all}
+code{background:#fdf0f5;border-radius:6px;padding:1px 5px;font-size:12px}
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:14px}
 th,td{border-bottom:1px solid #f3cddc;padding:9px 10px;text-align:left;vertical-align:top}
 th{background:#fdf0f5;white-space:nowrap;width:30%}
@@ -73,6 +74,19 @@ th{background:#fdf0f5;white-space:nowrap;width:30%}
 ・合言葉と声メーカーのURLは、メンバーの中だけで使う</div>
 </div>
 <div class="box">読み方がおかしい言葉や、こんな機能がほしい、ということがあったら、広報担当に教えてください。声メーカーを直すと、みんなの画面も自動で新しくなります。</div>
+
+<h2>🤖 Claude・Codexで使う</h2>
+<p>声メーカーを開かなくても、Claude や Codex に「タダカヨちゃんの声で読んで」と頼むだけで作れるようにする「スキル」です。声も合言葉も、声メーカーと同じです。</p>
+<div class="card"><div class="ttl">タダカヨちゃんの声スキル</div><div class="txt">ZIPファイル（中身：使い方の説明と、声を作るプログラム）</div>
+<a class="dl" href="skill/tadakayo-chan-voice.zip" download="tadakayo-chan-voice.zip">⬇ スキルをダウンロード</a></div>
+<table>
+<tr><th>Claude（アプリ・ブラウザ）</th><td>設定 →「機能」→ スキル → ZIPをアップロード。コードの実行がオンになっている必要があります</td></tr>
+<tr><th>Claude Code</th><td>ZIPを展開して、<code>~/.claude/skills/</code> に入れる</td></tr>
+<tr><th>Codex</th><td>ZIPを展開して、Codex のスキルのフォルダ（<code>~/.codex/skills/</code>）に入れる</td></tr>
+</table>
+<div class="box">使うときは「タダカヨちゃんの声で、この原稿を読んで」のように頼んでください。合言葉を聞かれたら答えます。<br>
+長い原稿も、自動で分けて作って1つのmp3にします。<br>
+<span class="note">うまくいかないときは、その環境から script.google.com につなげない設定になっている可能性があります。そのときは声メーカーで作ってください。</span></div>
 
 <h2>📋 声について</h2>
 <table>
