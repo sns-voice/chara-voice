@@ -9,6 +9,9 @@ h1{font-size:22px;margin:0 0 4px;color:#d0628a}
 label{display:block;font-weight:bold;font-size:14px;margin:14px 0 6px}
 textarea,input{width:100%;font:inherit;font-size:16px;border:1px solid #f3cddc;border-radius:12px;padding:12px;background:#ffffff;color:inherit}
 textarea{min-height:140px;resize:vertical}
+.passrow{display:flex;gap:8px}
+.passrow input{flex:1}
+.eye{width:auto;margin:0;padding:0 16px;font-size:15px;background:#ffffff;color:#d0628a;border:1px solid #f3cddc}
 .count{text-align:right;font-size:12px;color:#9a8a95;margin-top:4px}
 .count.over{color:#c4486f;font-weight:bold}
 button{display:block;width:100%;margin:16px 0 0;padding:14px;border:0;border-radius:14px;background:#d9668f;color:#fff;font:inherit;font-size:17px;font-weight:bold;cursor:pointer}
@@ -32,7 +35,7 @@ button:disabled{background:#ecc3d3;cursor:default}
 <p class="sub">セリフを入れて「声を作る」を押すと、タダカヨちゃんの声のmp3ができます。</p>
 
 <label for="pass">合言葉</label>
-<input id="pass" type="password" autocomplete="off" placeholder="管理者から聞いた合言葉">
+<div class="passrow"><input id="pass" type="password" autocomplete="off" placeholder="管理者から聞いた合言葉"><button type="button" id="eye" class="eye">表示</button></div>
 
 <label for="text">セリフ</label>
 <textarea id="text" placeholder="例：こんにちは、タダカヨちゃんです！新しい講座が始まるよ。"></textarea>
@@ -68,6 +71,7 @@ var MAX=400, made=[];
 $('pass').value=localStorage.getItem('tadakayo_pass')||'';
 function upd(){var n=$('text').value.trim().length;$('count').textContent=n+' / '+MAX+'文字';$('count').className='count'+(n>MAX?' over':'');}
 $('text').addEventListener('input',upd);upd();
+$('eye').onclick=function(){var p=$('pass'),show=p.type==='password';p.type=show?'text':'password';this.textContent=show?'かくす':'表示';};
 function show(cls,t){var m=$('msg');m.className='msg '+cls;m.textContent=t;}
 function stamp(){var d=new Date(),z=function(n){return('0'+n).slice(-2)};return d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'_'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds());}
 $('go').onclick=function(){
