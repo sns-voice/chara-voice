@@ -51,7 +51,7 @@ details[open]>summary::after{content:"－"}
 <li><b>「声を作る」を押す</b><br>できあがるまで、画面を閉じずに待ちます。</li>
 <li><b>聞いて確かめる</b><br>読み方がおかしい言葉は、ひらがなかカタカナに直して、もう一度作ります（例：二十日 → ハツカ）。</li>
 <li><b>「mp3をダウンロード」を押す</b><br>ページを閉じると消えるので、必ず保存してください。</li>
-<li><b>動画や資料に入れる</b><br>CapCut や Canva などに、音声として読み込んで使います。</li>
+<li><b>動画や資料に入れる</b><br>・CapCut や Canva などに、音声として読み込む<br>・Claude や Codex に mp3 を渡して、「この音声に合わせて動画を作って」と頼む（読ませたセリフの文章も一緒に渡すと、字幕も作りやすいです）</li>
 </ol>
 <p><a class="back" href="./">声メーカーを開く →</a></p>
 </div></details>
@@ -116,7 +116,7 @@ document.querySelectorAll('a.dl').forEach(function(a){
 </script>
 <script>
 // 自動更新：声メーカーと同じ版の番号を見て、新しい版があれば読み直す
-var PAGE_VERSION='1.6.9';
+var PAGE_VERSION='1.6.10';
 function checkUpdate(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
   if(!j||!j.version||j.version===PAGE_VERSION)return;
   var k=j.version+'|'+PAGE_VERSION;if(sessionStorage.getItem('about_tried')===k&&Date.now()-sessionStorage.getItem('about_tried_at')<120000)return;
