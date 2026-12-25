@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><title>タダカヨちゃんの声メーカー</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ja"><head><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta charset="utf-8"><title>タダカヨちゃんの声メーカー</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#ffe9f1">
-<link rel="icon" href="tadakayo.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -132,7 +132,7 @@ function stamp(){var d=new Date(),z=function(n){return('0'+n).slice(-2)};return 
 
 // ===== 自動更新 =====
 // GitHubに新しい版を置いたら version.json の数字を上げる。開いている画面は自動で新しい版になる
-var APP_VERSION='1.4.0', busy=false;
+var APP_VERSION='1.4.1', busy=false;
 $('ver').textContent='タダカヨちゃんの声メーカー v'+APP_VERSION;
 function reloadNew(){location.replace(location.pathname+'?v='+Date.now());}
 function checkUpdate(){
