@@ -11,6 +11,7 @@ textarea,input{width:100%;font:inherit;font-size:16px;border:1px solid #f3cddc;b
 textarea{min-height:140px;resize:vertical}
 .passrow{display:flex;gap:8px}
 .passrow input{flex:1}
+#pass.hide{-webkit-text-security:disc;text-security:disc}
 .eye{width:auto;margin:0;padding:0 16px;font-size:15px;background:#ffffff;color:#d0628a;border:1px solid #f3cddc}
 .count{text-align:right;font-size:12px;color:#9a8a95;margin-top:4px}
 .count.over{color:#c4486f;font-weight:bold}
@@ -38,7 +39,7 @@ button:disabled{background:#ecc3d3;cursor:default}
 <p class="sub">セリフを入れて「声を作る」を押すと、タダカヨちゃんの声のmp3ができます。</p>
 
 <label for="pass">合言葉</label>
-<div class="passrow"><input id="pass" type="password" autocomplete="off" placeholder="管理者から聞いた合言葉"><button type="button" id="eye" class="eye">表示</button></div>
+<div class="passrow"><input id="pass" type="text" class="hide" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="管理者から聞いた合言葉"><button type="button" id="eye" class="eye">表示</button></div>
 
 <label for="text">セリフ</label>
 <textarea id="text" placeholder="例：こんにちは、タダカヨちゃんです！新しい講座が始まるよ。"></textarea>
@@ -76,13 +77,13 @@ var MAX=400, made=[];
 $('pass').value=localStorage.getItem('tadakayo_pass')||'';
 function upd(){var n=$('text').value.trim().length;$('count').textContent=n+' / '+MAX+'文字';$('count').className='count'+(n>MAX?' over':'');}
 $('text').addEventListener('input',upd);upd();
-$('eye').onclick=function(){var p=$('pass'),show=p.type==='password';p.type=show?'text':'password';this.textContent=show?'かくす':'表示';};
+$('eye').onclick=function(){var p=$('pass'),show=p.classList.contains('hide');p.classList.toggle('hide');this.textContent=show?'かくす':'表示';};
 function show(cls,t){var m=$('msg');m.className='msg '+cls;m.textContent=t;}
 function stamp(){var d=new Date(),z=function(n){return('0'+n).slice(-2)};return d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'_'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds());}
 
 // ===== 自動更新 =====
 // GitHubに新しい版を置いたら version.json の数字を上げる。開いている画面は自動で新しい版になる
-var APP_VERSION='1.1.0', busy=false;
+var APP_VERSION='1.1.1', busy=false;
 $('ver').textContent='タダカヨちゃんの声メーカー v'+APP_VERSION;
 function reloadNew(){location.replace(location.pathname+'?v='+Date.now());}
 function checkUpdate(){
