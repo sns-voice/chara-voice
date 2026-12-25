@@ -71,7 +71,7 @@ $('text').addEventListener('input',upd);upd();
 function show(cls,t){var m=$('msg');m.className='msg '+cls;m.textContent=t;}
 function stamp(){var d=new Date(),z=function(n){return('0'+n).slice(-2)};return d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'_'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds());}
 $('go').onclick=function(){
-  var text=$('text').value.trim(),pass=$('pass').value.trim();
+  var text=$('text').value.trim(),pass=$('pass').value.normalize('NFKC').trim();
   if(!pass){show('err','合言葉を入れてください。');return}
   if(!text){show('err','セリフを入れてください。');return}
   if(text.length>MAX){show('err',MAX+'文字までにしてください。');return}
