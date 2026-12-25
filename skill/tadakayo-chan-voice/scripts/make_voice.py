@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """タダカヨちゃんの声で mp3 を作る（声メーカーと同じ裏側を使う）。
 Python 3 の標準ライブラリだけで動く。"""
+from concurrent.futures import ThreadPoolExecutor
 import argparse, base64, json, re, sys, time, unicodedata, urllib.request, urllib.error
 
 SKILL_VERSION = "1.1.0"
@@ -67,8 +68,8 @@ def strip_id3(b):
         return b[10 + size:]
     return b
 
-def call(sentences, passcode):
-    body = json.dumps({"sentences": sentences, "passcode": passcode}).encode()
+def call(sentences, passcode, character):
+    body = json.dumps({"sentences": sentences, "passcode": passcode, "character": character}).encode()
     req = urllib.request.Request(API, data=body, headers={"Content-Type": "text/plain;charset=utf-8"})
     for attempt in range(3):
         try:
@@ -90,6 +91,7 @@ def main():
     g.add_argument("--text", help="読ませるセリフ")
     g.add_argument("--file", help="読ませる原稿のテキストファイル（UTF-8）")
     ap.add_argument("--out", default="タダカヨちゃん.mp3", help="保存するファイル名")
+    ap.add_argument("--character", default="tadakayo", help="キャラクターのid（characters.json の id。今は tadakayo だけ）")
     a = ap.parse_args()
     refresh()
     text = a.text if a.text is not None else open(a.file, encoding="utf-8").read()
@@ -97,12 +99,11 @@ def main():
     if not sentences:
         sys.exit("セリフを入れてください。")
     passcode = unicodedata.normalize("NFKC", a.passcode).strip()
-    parts = []
     groups = list(chunks(sentences))
-    for i, grp in enumerate(groups, 1):
-        print(f"作っています… {i}/{len(groups)}", file=sys.stderr)
-        audio = call(grp, passcode)
-        parts.append(audio if not parts else strip_id3(audio))
+    print(f"作っています…（{len(groups)}回に分けて頼みます）", file=sys.stderr)
+    with ThreadPoolExecutor(3) as ex:   # 速くするため、最大3つまで同時に頼む
+        audio = list(ex.map(lambda g: call(g, passcode, a.character), groups))
+    parts = [b if i == 0 else strip_id3(b) for i, b in enumerate(audio)]
     with open(a.out, "wb") as f:
         f.write(b"".join(parts))
     print(f"できました：{a.out}（{len(sentences)}文）")

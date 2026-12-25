@@ -8,6 +8,8 @@
  *   FISH_API_KEY … Fish Audio のAPIキー（だれにも見えません）
  *   PASSCODE     … メンバーに伝える合言葉
  *   VOICE_ID     … タダカヨちゃんの声のID
+ * キャラクターを増やすときは、プロパティを足すだけです（このコードは直しません）。
+ *   VOICE_ID_MANABU … マナブくんの声のID（characters.json の id を大文字にしたもの）
  */
 
 var MAX_CHARS = 400;      // 1回に作れる合計の文字数
@@ -15,20 +17,22 @@ var MAX_SENTENCES = 30;   // 1回に作れる文の数
 var FISH_MODEL = 's3-pro-free';
 
 function doGet() {
-  return json({ ok: true, app: 'tadakayo-voice', version: 1 });
+  return json({ ok: true, app: 'tadakayo-voice', version: 2 });
 }
 
 function doPost(e) {
   var req;
   try { req = JSON.parse(e.postData.contents); } catch (err) { return json({ ok: false, error: '送られた内容が読めませんでした。' }); }
-  return json(makeVoice(req.sentences, req.passcode));
+  return json(makeVoice(req.sentences, req.passcode, req.character));
 }
 
-function makeVoice(sentences, passcode) {
+function makeVoice(sentences, passcode, character) {
   var p = PropertiesService.getScriptProperties();
-  var key = p.getProperty('FISH_API_KEY'), pass = p.getProperty('PASSCODE'), voice = p.getProperty('VOICE_ID');
-  if (!key || !pass || !voice) return { ok: false, error: 'アプリの設定が終わっていません（管理者に連絡してください）。' };
+  var key = p.getProperty('FISH_API_KEY'), pass = p.getProperty('PASSCODE'), ch = String(character || 'tadakayo');
+  var voice = /^[a-z0-9_]{1,30}$/.test(ch) ? p.getProperty(ch === 'tadakayo' ? 'VOICE_ID' : 'VOICE_ID_' + ch.toUpperCase()) : null;
+  if (!key || !pass) return { ok: false, error: 'アプリの設定が終わっていません（管理者に連絡してください）。' };
   if (String(passcode || '').trim() !== pass) return { ok: false, error: '合言葉がちがいます。', code: 'passcode' };
+  if (!voice) return { ok: false, error: 'このキャラクターの声は、まだ準備中です。', code: 'voice' };
 
   if (!Array.isArray(sentences)) return { ok: false, error: 'セリフを入れてください。' };
   sentences = sentences.map(function (s) { return String(s).trim(); }).filter(String);
