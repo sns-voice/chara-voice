@@ -98,7 +98,7 @@ button:disabled{background:#ecc3d3;box-shadow:none;cursor:default}
 </header>
 
 <section class="card">
-<p class="sub">キャラクターを選んで、セリフを入れて「声を作る」を押すと、そのキャラクターの声のmp3ができます。<br><a class="about" href="about.html">🎧 この声について・サンプル</a></p>
+<p class="sub">キャラクターを選んで、セリフを入れて「声を作る」を押すと、そのキャラクターの声のmp3ができます。<br><a class="about" href="about.html">📖 使い方・声のサンプル</a></p>
 
 <label><span class="no">1</span>キャラクター</label>
 <div class="pick" id="pick"><button type="button" class="chip on" data-id="tadakayo">タダカヨちゃん</button></div>
@@ -175,7 +175,7 @@ fetch('characters.json?t='+Date.now(),{cache:'no-store'}).then(function(r){retur
 
 // ===== 自動更新 =====
 // GitHubに新しい版を置いたら version.json の数字を上げる。開いている画面は自動で新しい版になる
-var APP_VERSION='1.6.6', busy=false;
+var APP_VERSION='1.6.7', busy=false;
 $('ver').textContent='タダカヨ キャラ声メーカー v'+APP_VERSION;
 var newVer='';
 function reloadNew(){sessionStorage.setItem('chara_voice_tried',newVer+'|'+APP_VERSION);sessionStorage.setItem('chara_voice_tried_at',Date.now());location.replace(location.pathname+'?v='+Date.now());}
