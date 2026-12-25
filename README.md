@@ -31,3 +31,9 @@ GitHub Pages（このリポジトリ）           Google Apps Script（gas/Code.
    - `VOICE_ID`：`b07b35e5079942fdbbb8fe9eb32f548e`
 3. デプロイ → 新しいデプロイ → ウェブアプリ（実行ユーザー：自分、アクセス：全員）
 4. 出てきたウェブアプリのURLを `config.js` の `window.TADAKAYO_API` に入れる
+
+
+## 更新するとき（版の番号）
+- 画面・紹介ページを直したら、`version.json`・`index.html` の `APP_VERSION`・`about.html` の `PAGE_VERSION` を同じ新しい番号にする（開いている画面が自動で新しくなる）
+- 読み方の辞書は `readings.json`（声メーカーとスキルの両方が読む）
+- スキルを直したら、`skill/version.json` と `make_voice.py` の `SKILL_VERSION` を上げて、ZIPを作り直す（古いスキルを使っている人に「新しい版があります」と出る）

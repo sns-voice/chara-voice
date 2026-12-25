@@ -110,6 +110,7 @@ button:disabled{background:#ecc3d3;box-shadow:none;cursor:default}
 <script>
 // 読み方を直す言葉（左を右の読みにして読ませる）。ここを直せば、GitHubの更新だけで反映されます
 var READINGS=[['ICT','アイシーティー'],['ＩＣＴ','アイシーティー'],['MCS','エムシーエス'],['ＭＣＳ','エムシーエス'],['FAX','ファックス'],['ＦＡＸ','ファックス'],['PC','ピーシー'],['ＰＣ','ピーシー'],['AI','エーアイ'],['ＡＩ','エーアイ']];
+fetch('readings.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.readings&&j.readings.length)READINGS=j.readings}).catch(function(){});
 function fixReadings(t){READINGS.forEach(function(r){t=t.split(r[0]).join(r[1])});return t}
 // 「。」「！」「？」で1文ずつに分ける（長い文の途中で声が低くなるのを防ぐ）。短すぎる文は前につなげる
 function splitSentences(t){var parts=t.replace(/\r/g,'').split(/(?<=[。！？!?\n])/).map(function(s){return s.replace(/\n/g,'').trim()}).filter(String),out=[];
@@ -132,7 +133,7 @@ function stamp(){var d=new Date(),z=function(n){return('0'+n).slice(-2)};return 
 
 // ===== 自動更新 =====
 // GitHubに新しい版を置いたら version.json の数字を上げる。開いている画面は自動で新しい版になる
-var APP_VERSION='1.4.1', busy=false;
+var APP_VERSION='1.5.0', busy=false;
 $('ver').textContent='タダカヨちゃんの声メーカー v'+APP_VERSION;
 function reloadNew(){location.replace(location.pathname+'?v='+Date.now());}
 function checkUpdate(){

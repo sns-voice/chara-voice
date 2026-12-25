@@ -3,10 +3,30 @@
 Python 3 の標準ライブラリだけで動く。"""
 import argparse, base64, json, re, sys, time, unicodedata, urllib.request, urllib.error
 
+SKILL_VERSION = "1.1.0"
+SITE = "https://sns-voice.github.io/chara-voice/"
 API = "https://script.google.com/macros/s/AKfycbz_ETF4Js44X7-TV_bln2pQTNEugBGCjUtuvExPWF6TpO2eaH6mQ8AUihLTO-2P9U0XPQ/exec"
 MAX_CHARS, MAX_SENTENCES = 400, 30   # 裏側が1回に受け付ける量（長い原稿は自動で分けて頼む）
 READINGS = [("ICT", "アイシーティー"), ("ＩＣＴ", "アイシーティー"), ("MCS", "エムシーエス"), ("ＭＣＳ", "エムシーエス"),
             ("FAX", "ファックス"), ("ＦＡＸ", "ファックス"), ("PC", "ピーシー"), ("ＰＣ", "ピーシー"), ("AI", "エーアイ"), ("ＡＩ", "エーアイ")]
+
+def get_json(url):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url + "?t=" + str(int(time.time())), headers={"Cache-Control": "no-cache"}), timeout=10) as r:
+            return json.loads(r.read().decode())
+    except Exception:
+        return None
+
+def refresh():
+    """自動更新：最新の読み方の辞書を読み、スキルに新しい版があれば知らせる。つながらなければ手元のまま動く。"""
+    global READINGS
+    j = get_json(SITE + "readings.json")
+    if j and j.get("readings"):
+        READINGS = [tuple(x) for x in j["readings"]]
+    v = get_json(SITE + "skill/version.json")
+    if v and v.get("version") and v["version"] != SKILL_VERSION:
+        print(f"【お知らせ】タダカヨちゃんの声スキルに新しい版（{v['version']}）があります。"
+              f"今の版は {SKILL_VERSION} です。こちらから入れ直してください：{v.get('zip', SITE + 'about.html')}")
 
 def fix_readings(t):
     for a, b in READINGS:
@@ -71,6 +91,7 @@ def main():
     g.add_argument("--file", help="読ませる原稿のテキストファイル（UTF-8）")
     ap.add_argument("--out", default="タダカヨちゃん.mp3", help="保存するファイル名")
     a = ap.parse_args()
+    refresh()
     text = a.text if a.text is not None else open(a.file, encoding="utf-8").read()
     sentences = split_sentences(fix_readings(text.strip()))
     if not sentences:
