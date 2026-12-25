@@ -171,7 +171,7 @@ fetch('characters.json?t='+Date.now(),{cache:'no-store'}).then(function(r){retur
 
 // ===== 自動更新 =====
 // GitHubに新しい版を置いたら version.json の数字を上げる。開いている画面は自動で新しい版になる
-var APP_VERSION='1.6.3', busy=false;
+var APP_VERSION='1.6.4', busy=false;
 $('ver').textContent='タダカヨ キャラ声メーカー v'+APP_VERSION;
 function reloadNew(){location.replace(location.pathname+'?v='+Date.now());}
 function checkUpdate(){

@@ -24,81 +24,55 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;ove
 th,td{border-bottom:1px solid #f3cddc;padding:9px 10px;text-align:left;vertical-align:top}
 th{background:#fdf0f5;white-space:nowrap;width:30%}
 .note{font-size:12px;color:#8a7a85}
+.card{padding:12px 14px;margin-bottom:10px}.txt{margin:0 0 6px}
+.play{display:flex;gap:8px;align-items:center}.play audio{flex:1;min-width:0;height:44px}.play a.dl{margin:0;white-space:nowrap}
+details{background:#fff;border:1px solid #f3cddc;border-radius:16px;margin-bottom:10px}
+summary{cursor:pointer;list-style:none;padding:13px 40px 13px 16px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary b{display:block;color:#d0628a;font-size:16px;line-height:1.5}summary span{display:block;font-size:12.5px;color:#8a7a85}
+summary::after{content:"＋";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:#d0628a;font-weight:700}
+details[open]>summary::after{content:"－"}
+.in{padding:2px 16px 14px;font-size:14.5px}.in p{margin:8px 0}.in ul,.in ol{margin:6px 0;padding-left:1.4em}.in li{margin:3px 0}.in table{margin-top:10px;font-size:13px}
+.more{border-radius:12px;margin:10px 0 0;border-style:dashed}.more summary{padding:9px 40px 9px 14px;font-size:13px;color:#d0628a;font-weight:700}.more>p,.more>table{margin:0 12px 12px;font-size:13px}.more>table{width:calc(100% - 24px)}
+.more table,.more tbody,.more tr,.more th,.more td{display:block;width:auto}.more>table{width:auto}.more th{padding:6px 10px;border:0;white-space:normal}.more td{padding:6px 10px 12px;border:0}
 </style></head><body><main>
 <div class="top"><div><h1>タダカヨちゃんの声</h1>
 <p class="lead">タダカヨちゃんの声ができました。まずは聞いてみてください。</p>
 <p><a href="./">← キャラ声メーカーにもどる</a></p></div><img src="tadakayo.webp" alt="タダカヨちゃん" width="480" height="671"></div>
 
 <h2>🎧 声のサンプル</h2>
-<div class="card"><div class="ttl">自己紹介</div><div class="txt">こんにちは、タダカヨちゃんです！ケアマネさんのお仕事を、アイシーティーでラクにする、お手伝いをしているよ。わからないことがあったら、いつでも聞いてね！</div>
-<audio controls preload="none" src="samples/sample1.mp3"></audio>
-<a class="dl" href="samples/sample1.mp3" download="タダカヨちゃん_自己紹介.mp3">⬇ ダウンロード</a></div>
-<div class="card"><div class="ttl">ご案内</div><div class="txt">タダスクの申し込み方法を、ご案内します。まず、ホームページの申し込みフォームを開いてください。お名前と事業所名を入力したら、送信ボタンを押して完了です。</div>
-<audio controls preload="none" src="samples/sample2.mp3"></audio>
-<a class="dl" href="samples/sample2.mp3" download="タダカヨちゃん_ご案内.mp3">⬇ ダウンロード</a></div>
-<div class="card"><div class="ttl">お知らせ</div><div class="txt">今日は、うれしいお知らせがあります。新しい講座が始まります！参加は無料です。みなさんと会えるのを、楽しみにしています。</div>
-<audio controls preload="none" src="samples/sample3.mp3"></audio>
-<a class="dl" href="samples/sample3.mp3" download="タダカヨちゃん_お知らせ.mp3">⬇ ダウンロード</a></div>
-<p class="note">スマホでダウンロードできないときは、再生バーの「︙」から保存してください。</p>
-
-<h2>🛠 こんなふうに作りました</h2>
-<div class="flow">
-<div class="step"><b>① 声を「設計」する</b><br>実在の人の声は使わずに、AI（Irodori-TTS）に「元気いっぱいで明るい、はきはきした二十歳くらいの女性の声」と文章で伝えて、架空の声を作りました。</div>
-<div class="arrow">▼</div>
-<div class="step"><b>② 聞き比べて選ぶ</b><br>声の説明を変えながら、たくさんの候補を作って聞き比べました。子どもっぽすぎる声、男の子に聞こえる声などをはずして、いちばん合う声を選びました。</div>
-<div class="arrow">▼</div>
-<div class="step"><b>③ 聞きやすく整える</b><br>説明や案内に使う声なので、声の高さはそのままに、キンキンする高い音だけをやわらげて、大人っぽく聞きやすい声にしました。</div>
-<div class="arrow">▼</div>
-<div class="step"><b>④ しゃべれるようにする</b><br>整えた声を、声のAIサービス「Fish Audio」に保存しました。セリフを入れるだけで、タダカヨちゃんの声で自然に読み上げてくれます。</div>
-</div>
-
-<div class="box">だれの声でもない、<b>タダカヨちゃんだけのオリジナルの声</b>です。<br>実在の人の声をまねたものではありません。</div>
-
-<h2>🤝 これからの使い方</h2>
-<p>タダカヨちゃんの声は、メンバーのみんなで使っていく声です。声メーカーを使えば、だれでも同じタダカヨちゃんの声が作れます。</p>
-<div class="flow">
-<div class="step"><b>こんなときに使ってね</b><br>
-・リールや動画のナレーション<br>
-・タダスクや講座の案内、お知らせ<br>
-・ツールの使い方の説明<br>
-・イベントの呼びかけ</div>
-<div class="arrow">▼</div>
-<div class="step"><b>作り方</b><br>
-① 声メーカーを開いて、合言葉とセリフを入れる<br>
-② 「声を作る」を押す<br>
-③ できたmp3をダウンロードして、動画や資料に使う</div>
-<div class="arrow">▼</div>
-<div class="step"><b>みんなで気をつけること</b><br>
-・タダカヨの活動のためだけに使う<br>
-・タダカヨちゃんらしい、明るくやさしい言葉で話してもらう<br>
-・合言葉と声メーカーのURLは、メンバーの中だけで使う</div>
-</div>
-<div class="box">読み方がおかしい言葉や、こんな機能がほしい、ということがあったら、広報担当に教えてください。声メーカーを直すと、みんなの画面も自動で新しくなります。</div>
-
-<h2>🤖 Claude・Codexで使う</h2>
-<p>声メーカーを開かなくても、Claude や Codex に「タダカヨちゃんの声で読んで」と頼むだけで作れるようにする「スキル」です。声も合言葉も、声メーカーと同じです。</p>
-<div class="card"><div class="ttl">タダカヨちゃんの声スキル</div><div class="txt">ZIPファイル（中身：使い方の説明と、声を作るプログラム）</div>
-<a class="dl" href="skill/tadakayo-chan-voice.zip" download="tadakayo-chan-voice.zip">⬇ スキルをダウンロード</a></div>
+<div class="card"><div class="ttl">自己紹介</div><div class="txt">こんにちは、タダカヨちゃんです！…</div>
+<div class="play"><audio controls preload="none" src="samples/sample1.mp3"></audio><a class="dl" href="samples/sample1.mp3" download="タダカヨちゃん_自己紹介.mp3">⬇ 保存</a></div></div>
+<div class="card"><div class="ttl">ご案内</div><div class="txt">タダスクの申し込み方法を、ご案内します。…</div>
+<div class="play"><audio controls preload="none" src="samples/sample2.mp3"></audio><a class="dl" href="samples/sample2.mp3" download="タダカヨちゃん_ご案内.mp3">⬇ 保存</a></div></div>
+<div class="card"><div class="ttl">お知らせ</div><div class="txt">今日は、うれしいお知らせがあります。…</div>
+<div class="play"><audio controls preload="none" src="samples/sample3.mp3"></audio><a class="dl" href="samples/sample3.mp3" download="タダカヨちゃん_お知らせ.mp3">⬇ 保存</a></div></div>
+<h2>📖 くわしく知りたいとき</h2>
+<p class="note" style="margin:-4px 0 10px">押すと開きます</p>
+<details id="use"><summary><b>🤝 使い方と約束</b><span>作り方・使ってよい場面</span></summary><div class="in">
+<p><b>作り方</b>：声メーカーに合言葉とセリフを入れて「声を作る」を押すだけ。</p>
+<p><b>使う場面</b>：動画のナレーション、講座の案内、お知らせなど。</p>
+<p><b>約束</b></p>
+<ul><li>タダカヨの活動だけに使う</li><li>タダカヨちゃんらしい、明るくやさしい言葉にする</li><li>合言葉とURLは、メンバーの中だけで使う</li></ul>
+<p>読み方がおかしい言葉があったら、広報担当に教えてください。</p>
+</div></details>
+<details id="skill"><summary><b>🤖 Claude・Codexで使う（ZIP）</b><span>「タダカヨちゃんの声で読んで」と頼むだけ</span></summary><div class="in">
+<a class="dl" href="skill/tadakayo-chan-voice.zip" download="tadakayo-chan-voice.zip">⬇ スキルをダウンロード（ZIP）</a>
 <table>
-<tr><th>Claude（アプリ・ブラウザ）</th><td>設定 →「機能」→ スキル → ZIPをアップロード。コードの実行がオンになっている必要があります</td></tr>
-<tr><th>Claude Code</th><td>ZIPを展開して、<code>~/.claude/skills/</code> に入れる</td></tr>
-<tr><th>Codex</th><td>ZIPを展開して、Codex のスキルのフォルダ（<code>~/.codex/skills/</code>）に入れる</td></tr>
+<tr><th>Claude</th><td>設定 → 機能 → スキル で、ZIPをアップロード（「コードの実行」はオン）</td></tr>
+<tr><th>Claude Code</th><td>ZIPを展開して <code>~/.claude/skills/</code> に入れる</td></tr>
+<tr><th>Codex</th><td>ZIPを展開して <code>~/.codex/skills/</code> に入れる</td></tr>
 </table>
-<div class="box">使うときは「タダカヨちゃんの声で、この原稿を読んで」のように頼んでください。合言葉を聞かれたら答えます。<br>
-長い原稿も、自動で分けて作って1つのmp3にします。<br>
-<span class="note">うまくいかないときは、その環境から script.google.com につなげない設定になっている可能性があります。そのときは声メーカーで作ってください。</span></div>
-
-<h2>🔒 セキュリティ・安全のしくみ</h2>
-<div class="flow">
-<div class="step"><b>声ができるまでの流れ</b><br>
-メンバーのスマホ・パソコン<br>
-　▼ セリフと合言葉を送る（暗号化された通信）<br>
-タダカヨの Google（Apps Script）… 合言葉を確かめる<br>
-　▼ セリフだけを送る<br>
-Fish Audio … タダカヨちゃんの声で読み上げる<br>
-　▼ 音声を返す<br>
-メンバーのスマホ・パソコンに mp3 が届く</div>
-</div>
+<p class="note">合言葉は声メーカーと同じです。つながらないときは、声メーカーで作ってください。</p>
+</div></details>
+<details id="made"><summary><b>🛠 どうやって作ったの？</b><span>だれの声でもない、オリジナルの声</span></summary><div class="in">
+<ol><li><b>設計</b>：「明るくはきはきした二十歳くらいの女性」と文章でAIに伝えて、架空の声を作る</li><li><b>選ぶ</b>：たくさんの候補を聞き比べる</li><li><b>整える</b>：キンキンする高い音をやわらげる</li><li><b>保存</b>：読み上げサービスに入れて、しゃべれるようにする</li></ol>
+<p><b>使ったもの</b><br><a href="https://github.com/Aratako/Irodori-TTS" target="_blank" rel="noopener">Irodori-TTS</a>：声の設計（<a href="https://huggingface.co/dena-ai/Irodori-TTS-v5-Small-PDD-4step" target="_blank" rel="noopener">モデル</a>はMITライセンス）<br><a href="https://fish.audio/" target="_blank" rel="noopener">Fish Audio</a>：読み上げ（有料プランを契約中）</p>
+</div></details>
+<details id="sec"><summary><b>🔒 セキュリティ</b><span>鍵・合言葉・送られるもの・保存</span></summary><div class="in">
+<ul><li><b>合言葉がないと</b>、声は作れません</li><li><b>送られるのは</b>、セリフと合言葉だけ。名前やメールアドレスは送りません</li><li><b>音声とセリフは</b>、タダカヨの Google にも GitHub にも残しません</li><li><b>大事な鍵（APIキー）は</b>、タダカヨの Google の中だけにあります</li><li><b>Fish Audio に送ったセリフは</b>、AIの学習に使われることがあります（<a href="https://fish.audio/terms/" target="_blank" rel="noopener">規約</a>）</li></ul>
+<details class="more"><summary>さらにくわしく</summary>
+<p><b>流れ</b>：スマホ・パソコン → タダカヨの Google（合言葉を確かめる）→ Fish Audio（読み上げる）→ mp3 が届く。通信は暗号化されています。</p>
 <table>
 <tr><th>APIキー<br><span class="note">Fish Audio を使うための鍵</span></th><td>タダカヨの Google アカウントの中（スクリプト プロパティ）にだけ保管しています。画面・GitHub・スキルのZIPには入っていません。メンバーにも、ページを見た人にも見えません。</td></tr>
 <tr><th>合言葉</th><td>合言葉がないと声は作れません。合言葉は Google 側で確かめます。GitHub やスキルのZIPには入っていません。<br>声メーカーは、次から打たなくてすむように、合言葉をその人のスマホ・パソコンのブラウザにだけ覚えさせます。<br>合言葉は管理者がいつでも変えられ、変えた瞬間から古い合言葉では作れなくなります。</td></tr>
@@ -110,20 +84,8 @@ Fish Audio … タダカヨちゃんの声で読み上げる<br>
 <tr><th>もしものとき</th><td>合言葉が外にもれた → 管理者が合言葉を変えれば止まります。<br>APIキーがもれた → Fish Audio でキーを消して作り直し、Google の設定を入れかえます。<br>サービスをやめる → Google の公開を止めれば、声メーカーもスキルも使えなくなります。</td></tr>
 <tr><th>管理</th><td>画面：GitHub の組織「sns-voice」<br>裏側・APIキー・合言葉：タダカヨの Google アカウント<br>声：Fish Audio（有料プランを契約中。<a href="https://fish.audio/plan/" target="_blank" rel="noopener">公式の説明</a>では、有料プランで作った音声は商用利用でき、クレジット表記もいりません）</td></tr>
 </table>
-
-<h2>📋 声について</h2>
-<table>
-<tr><th>どんな声？</th><td>明るく、はきはきした、二十歳くらいの女性の声。キンキンしすぎない、聞きやすい声</td></tr>
-<tr><th>使いみち</th><td>リール・動画のナレーション、説明や案内、お知らせなど</td></tr>
-<tr><th>作り方</th><td>声メーカー（メンバー用のページ）で、合言葉とセリフを入れるだけで作れます<br><a href="./">sns-voice.github.io/chara-voice/</a><br><span class="note">合言葉は管理者に聞いてください</span></td></tr>
-<tr><th>使ったもの</th><td>
-<b>Irodori-TTS</b>（声の設計。無料・MITライセンスで商用利用OK）<br>
-<a href="https://github.com/Aratako/Irodori-TTS" target="_blank" rel="noopener">github.com/Aratako/Irodori-TTS</a><br>
-<span class="note">使ったモデル：<a href="https://huggingface.co/dena-ai/Irodori-TTS-v5-Small-PDD-4step" target="_blank" rel="noopener">Irodori-TTS-v5-Small-PDD-4step</a>（MIT）</span><br><br>
-<b>Fish Audio</b>（読み上げ。有料プランで商用利用OK）<br>
-<a href="https://fish.audio/" target="_blank" rel="noopener">fish.audio</a>
-</td></tr>
-</table>
+</details>
+</div></details>
 <p style="text-align:center;margin:32px 0 8px"><a href="./" style="display:inline-block;padding:13px 26px;border-radius:999px;background:#d9668f;color:#fff;font-weight:700;text-decoration:none">← キャラ声メーカーにもどる</a></p>
 </main>
 <script>
@@ -141,7 +103,7 @@ document.querySelectorAll('a.dl').forEach(function(a){
 </script>
 <script>
 // 自動更新：声メーカーと同じ版の番号を見て、新しい版があれば読み直す
-var PAGE_VERSION='1.6.3';
+var PAGE_VERSION='1.6.4';
 function checkUpdate(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
   if(j&&j.version&&j.version!==PAGE_VERSION)location.replace(location.pathname+'?v='+Date.now());}).catch(function(){});}
 checkUpdate();setInterval(checkUpdate,10*60*1000);
