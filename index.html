@@ -33,10 +33,11 @@ button:disabled{background:#ecc3d3;cursor:default}
 .ver{text-align:center;font-size:12px;color:#b9a9b4;margin:28px 0 0}
 .upd{position:fixed;left:12px;right:12px;bottom:12px;max-width:536px;margin:0 auto;background:#4a3f47;color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;display:none;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.2)}
 .upd button{width:auto;margin:0;padding:8px 14px;font-size:14px;background:#d9668f}
+.sub a.about{color:#d0628a;font-weight:bold;text-decoration:none}
 .hist a{color:#3f9c86;font-weight:bold;white-space:nowrap}
 </style></head><body><main>
 <h1>タダカヨちゃんの声メーカー</h1>
-<p class="sub">セリフを入れて「声を作る」を押すと、タダカヨちゃんの声のmp3ができます。</p>
+<p class="sub">セリフを入れて「声を作る」を押すと、タダカヨちゃんの声のmp3ができます。<br><a class="about" href="about.html">🎧 この声について・サンプル</a></p>
 
 <label for="pass">合言葉</label>
 <div class="passrow"><input id="pass" type="text" class="hide" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="管理者から聞いた合言葉"><button type="button" id="eye" class="eye">表示</button></div>
@@ -83,7 +84,7 @@ function stamp(){var d=new Date(),z=function(n){return('0'+n).slice(-2)};return 
 
 // ===== 自動更新 =====
 // GitHubに新しい版を置いたら version.json の数字を上げる。開いている画面は自動で新しい版になる
-var APP_VERSION='1.1.1', busy=false;
+var APP_VERSION='1.2.0', busy=false;
 $('ver').textContent='タダカヨちゃんの声メーカー v'+APP_VERSION;
 function reloadNew(){location.replace(location.pathname+'?v='+Date.now());}
 function checkUpdate(){
