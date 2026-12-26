@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>タダカヨちゃんの声 投票</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="icon" href="../icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff6f9;font-family:"Zen Kaku Gothic New",-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#4a3f47;line-height:1.75}
+main{max-width:560px;margin:0 auto;padding:24px 16px 56px}
+.top{display:flex;gap:12px;align-items:flex-end}.top>div{flex:1}.top img{width:104px;height:auto;flex:none}
+h1{color:#d0628a;font-size:clamp(20px,6.2vw,25px);line-height:1.4;margin:0 0 6px}
+.lead{margin:0 0 14px;font-size:15px}
+.serif{background:#eaf4fb;border-radius:12px;padding:10px 14px;font-size:13.5px;margin:0 0 18px}.serif b{display:block;font-size:12.5px}
+h2{color:#d0628a;font-size:18px;margin:26px 0 10px}
+.v{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #f3cddc;border-radius:16px;padding:10px 12px;margin-bottom:10px}
+.v.on{border-color:#d9668f;background:#fff0f5}
+.pl{flex:none;width:52px;height:52px;border:0;border-radius:50%;background:#d9668f;color:#fff;cursor:pointer;display:grid;place-items:center}
+.pl svg{width:22px;height:22px;fill:#fff}
+.mid{flex:1;min-width:0}.nm{font-weight:900;font-size:19px;line-height:1.4}
+.bar{height:6px;border-radius:3px;background:#f7dfe8;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:0;background:#d9668f}
+.pick{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #d9668f;color:#c24f7a;font-weight:700;font-size:14.5px;cursor:pointer;background:#fff}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.v.on .pick{background:#c24f7a;border-color:#c24f7a;color:#fff}
+.pick:focus-within,.pl:focus-visible,#send:focus-visible,textarea:focus-visible{outline:3px solid #7fb9d9;outline-offset:2px}
+.none{justify-content:space-between}.none .nm{font-size:16px;font-weight:700}
+textarea{width:100%;min-height:84px;border:1px solid #e7b6c8;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:#fff;color:inherit}
+.hint{font-size:13px;color:#7d6c77;margin:0 0 6px}
+#send{width:100%;min-height:56px;border:0;border-radius:999px;background:#c24f7a;color:#fff;font:inherit;font-weight:900;font-size:18px;margin-top:16px;cursor:pointer}
+#send:disabled{background:#c9b8c0;cursor:default}
+#msg{min-height:1.8em;margin:10px 0 0;text-align:center;font-weight:700}#msg.err{color:#b3261e}#msg.ok{color:#2b7a67}
+</style></head><body><main>
+<div class="top"><div><h1>タダカヨちゃんの<br>声、どれがいい？</h1><p class="lead">4つの声を聞いて、いちばんタダカヨちゃんらしいと思う声に投票してください。</p></div><img src="../tadakayo.webp" alt="タダカヨちゃん" width="480" height="671"></div>
+<div class="serif"><b>読んでいるセリフ（4つとも同じです）</b>こんにちは、タダカヨです。タダでカイゴをヨクしよう。介護のお仕事をしているみなさんを、ICTで応援しています。新しい講座が始まります。参加は無料です。みなさんと会えるのを、楽しみにしています。</div>
+<form id="f"><div id="list" role="radiogroup" aria-label="声を選ぶ"></div>
+<h2>理由（書かなくても大丈夫です）</h2><p class="hint">どんなところがよかったか、どんな声ならもっといいか、ひとこと教えてください。</p>
+<textarea id="reason" maxlength="300" aria-label="理由"></textarea>
+<button id="send" type="submit">投票する</button><p id="msg" role="status"></p>
+<p class="hint" style="text-align:center">名前は集めていません。あとから選び直すこともできます。</p></form>
+</main>
+<script src="config.js"></script>
+<script>
+var PAGE_VERSION='1.0.0',$=function(i){return document.getElementById(i)},cur=null;
+function st(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var ID=st('vote_id');if(!ID){ID=Date.now().toString(36)+Math.random().toString(36).slice(2,12);st('vote_id',ID)}
+var PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+['A','B','C','D','どれも違う'].forEach(function(c){
+  var d=document.createElement('div'),last=c.length>1;d.className='v'+(last?' none':'');
+  d.innerHTML=(last?'':'<button type="button" class="pl" aria-label="声'+c+'を聞く">'+PLAY+'</button>')+
+   '<div class="mid"><div class="nm">'+(last?'どれもイメージと違う':'声 '+c)+'</div>'+(last?'':'<div class="bar"><i></i></div>')+'</div>'+
+   '<label class="pick"><input type="radio" name="c" value="'+c+'" aria-label="'+(last?'どれもイメージと違う':'声'+c)+'を選ぶ"><span>選ぶ</span></label>';
+  $('list').appendChild(d);
+  if(!last){var a=new Audio();a.preload='metadata';a.src=c.toLowerCase()+'.mp3?1';var b=d.querySelector('.pl'),bar=d.querySelector('i');
+    b.onclick=function(){if(a.paused){if(cur&&cur!==a){cur.pause();cur.currentTime=0}cur=a;a.play().catch(function(){say('音声を読み込めませんでした。もう一度押してください。','err')})}else a.pause()};
+    a.onplay=function(){b.innerHTML=STOP;b.setAttribute('aria-label','声'+c+'を止める')};
+    a.onpause=a.onended=function(){b.innerHTML=PLAY;b.setAttribute('aria-label','声'+c+'を聞く')};
+    a.ontimeupdate=function(){bar.style.width=(a.duration?a.currentTime/a.duration*100:0)+'%'}}
+});
+function mark(){document.querySelectorAll('.v').forEach(function(d){var i=d.querySelector('input');d.classList.toggle('on',i.checked);d.querySelector('.pick span').textContent=i.checked?'✓ これ':'選ぶ'})}
+$('list').addEventListener('change',function(){mark();say('')});
+function say(t,k){$('msg').textContent=t;$('msg').className=k||''}
+var old=st('vote_choice');if(old){var o=[].filter.call(document.querySelectorAll('input[name=c]'),function(i){return i.value===old})[0];if(o){o.checked=true;mark();$('send').textContent='選び直して投票する';say('投票済みです。ありがとうございます！','ok')}}
+if(!window.VOTE_API){$('send').disabled=true;$('send').textContent='投票は準備中です'}
+var busy=false;
+$('f').onsubmit=function(e){e.preventDefault();if(busy||!window.VOTE_API)return;var s=document.querySelector('input[name=c]:checked');
+  if(!s)return say('声を1つ選んでください。','err');
+  busy=true;$('send').disabled=true;say('送っています…');
+  fetch(window.VOTE_API,{method:'POST',body:JSON.stringify({id:ID,choice:s.value,reason:$('reason').value})}).then(function(r){return r.json()}).then(function(j){
+    if(!j.ok)throw new Error(j.error);st('vote_choice',s.value);$('send').textContent='選び直して投票する';say('投票しました。ありがとうございます！','ok')
+  }).catch(function(x){say(/[ぁ-ん]/.test(x.message)?x.message:'送れませんでした。電波を確かめて、もう一度押してください。','err')}).then(function(){busy=false;$('send').disabled=false})};
+function checkUpdate(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+  if(!j||!j.version||j.version===PAGE_VERSION||busy||$('reason').value||(cur&&!cur.paused))return;
+  var k=j.version+'|'+PAGE_VERSION;try{if(sessionStorage.getItem('vt')===k&&Date.now()-sessionStorage.getItem('vt_at')<120000)return;sessionStorage.setItem('vt',k);sessionStorage.setItem('vt_at',Date.now())}catch(e){return}
+  location.replace(location.pathname+'?v='+Date.now())}).catch(function(){})}
+checkUpdate();setInterval(checkUpdate,600000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checkUpdate()});
+</script></body></html>
