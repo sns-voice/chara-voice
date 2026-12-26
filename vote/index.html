@@ -43,7 +43,7 @@ textarea{width:100%;min-height:84px;border:1px solid #e7b6c8;border-radius:12px;
 </main>
 <script src="config.js?2"></script>
 <script>
-var PAGE_VERSION='1.1.1',$=function(i){return document.getElementById(i)},cur=null;
+var PAGE_VERSION='1.1.2',$=function(i){return document.getElementById(i)},cur=null;
 function st(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 var ID=st('vote_id');if(!ID){ID=Date.now().toString(36)+Math.random().toString(36).slice(2,12);st('vote_id',ID)}
 var PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
@@ -53,7 +53,7 @@ var PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/><
    '<div class="mid"><div class="nm">'+(last?'どれもイメージと違う':'声 '+c)+'</div>'+(last?'':'<div class="bar"><i></i></div>')+'</div>'+
    '<label class="pick"><input type="radio" name="c" value="'+c+'" aria-label="'+(last?'どれもイメージと違う':'声'+c)+'を選ぶ"><span>選ぶ</span></label>';
   $('list').appendChild(d);
-  if(!last){var a=new Audio();a.preload='metadata';a.src=c.toLowerCase()+'.mp3?2';var b=d.querySelector('.pl'),bar=d.querySelector('i');
+  if(!last){var a=new Audio();a.preload='metadata';a.src=c.toLowerCase()+'.mp3?3';var b=d.querySelector('.pl'),bar=d.querySelector('i');
     b.onclick=function(){if(a.paused){if(cur&&cur!==a){cur.pause();cur.currentTime=0}cur=a;a.play().catch(function(){say('音声を読み込めませんでした。もう一度押してください。','err')})}else a.pause()};
     a.onplay=function(){b.innerHTML=STOP;b.setAttribute('aria-label','声'+c+'を止める')};
     a.onpause=a.onended=function(){b.innerHTML=PLAY;b.setAttribute('aria-label','声'+c+'を聞く')};
