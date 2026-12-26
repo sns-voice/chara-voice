@@ -32,7 +32,7 @@ textarea{width:100%;min-height:84px;border:1px solid #e7b6c8;border-radius:12px;
 .why h2{font-size:16px;margin:0 0 2px}.why p+h2{margin-top:12px}
 </style></head><body><main>
 <div class="top"><div><h1>タダカヨちゃんの<br>声、どれがいい？</h1><p class="lead">4つの声を聞いて、いちばんタダカヨちゃんらしいと思う声に投票してください。</p></div><img src="../tadakayo.webp" alt="タダカヨちゃん" width="480" height="671"></div>
-<section class="why"><h2>みなさんに聞く理由</h2><p>動画のナレーションなどで使う、タダカヨちゃんの声を決めます。声のイメージは人それぞれなので、みんなで選んだ声にしたいと思い、投票をお願いしています。</p>
+<section class="why"><h2>みなさんに聞く理由</h2><p>動画のナレーションなどで使う、タダカヨちゃんの声を決めます。声のイメージは人それぞれなので、みなさんで選んだ声にしたいと思い、投票をお願いしています。</p>
 <h2>オリジナルの声です</h2><p>4つとも、タダカヨちゃんのためにAIで一から作った声です。実在の人や、ほかのキャラクターの声をもとにしたものではありません。</p></section>
 <div class="serif"><b>読んでいるセリフ（4つとも同じです）</b>こんにちは、タダカヨです。タダでカイゴをヨクしよう。介護のお仕事をしているみなさんを、ICTで応援しています。新しい講座が始まります。参加は無料です。みなさんと会えるのを、楽しみにしています。</div>
 <form id="f"><div id="list" role="radiogroup" aria-label="声を選ぶ"></div>
@@ -43,7 +43,7 @@ textarea{width:100%;min-height:84px;border:1px solid #e7b6c8;border-radius:12px;
 </main>
 <script src="config.js"></script>
 <script>
-var PAGE_VERSION='1.0.1',$=function(i){return document.getElementById(i)},cur=null;
+var PAGE_VERSION='1.0.2',$=function(i){return document.getElementById(i)},cur=null;
 function st(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 var ID=st('vote_id');if(!ID){ID=Date.now().toString(36)+Math.random().toString(36).slice(2,12);st('vote_id',ID)}
 var PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
