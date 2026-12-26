@@ -41,9 +41,9 @@ textarea{width:100%;min-height:84px;border:1px solid #e7b6c8;border-radius:12px;
 <button id="send" type="submit">投票する</button><p id="msg" role="status"></p>
 <p class="hint" style="text-align:center">名前は集めていません。あとから選び直すこともできます。</p></form>
 </main>
-<script src="config.js"></script>
+<script src="config.js?2"></script>
 <script>
-var PAGE_VERSION='1.0.2',$=function(i){return document.getElementById(i)},cur=null;
+var PAGE_VERSION='1.1.0',$=function(i){return document.getElementById(i)},cur=null;
 function st(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 var ID=st('vote_id');if(!ID){ID=Date.now().toString(36)+Math.random().toString(36).slice(2,12);st('vote_id',ID)}
 var PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
